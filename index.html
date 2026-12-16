@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deepwire library</title>
+<meta name="description" content="Saved AI agent research, lab news, developer threads and business ideas, collected with the Deepwire reader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#1f2327);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4b545c,#9aa4ad);--line:light-dark(#b9c1c8,#2e343a);--red:#e8251a;--card:light-dark(#fff,#22272c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.logo{font:700 22px/1 "Inter Tight",sans-serif;display:flex;gap:8px;align-items:center}.dot{width:12px;height:12px;border-radius:50%;background:var(--red)}
+.sp{flex:1}
+.hb{background:none;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);border-radius:8px;min-height:44px;padding:0 12px;font-weight:600;cursor:pointer}
+.hero{padding:28px 0 12px}
+.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em}
+.hero p{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}
+.stats b{display:block;font:700 34px/1 "Inter Tight",sans-serif}.stats span{font-size:14px;color:var(--mute)}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:18px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;min-height:48px;padding:0 14px;font-weight:600;color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0}
+.tools input{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.day{font:600 14px/1 Inter,sans-serif;color:var(--mute);padding:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:19px}.card h3 a{text-decoration:none}.card h3 a:hover{color:var(--red)}
+.card p{margin:0;font-size:15px}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.why{font-size:14px;color:var(--mute);border-left:3px solid var(--red);padding-left:10px}
+dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}dt{color:var(--mute)}dd{margin:0}
+.md{font-size:13px;color:var(--mute)}
+.empty{padding:50px 16px;text-align:center;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);text-align:center;padding:40px 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"><span class="dot"></span>Deepwire library</div><div class="sp"></div><button class="hb" id="theme">Dark</button></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Everything worth keeping from the agent frontier</h1>
+    <p>Stories saved from the Deepwire reader and ideas built from them, synced every hour from the Deepwire Google Doc.</p>
+    <div class="stats"><div><b id="nS">–</b><span>saved stories</span></div><div><b id="nI">–</b><span>ideas</span></div><div><b id="nU">–</b><span>last sync</span></div></div>
+  </section>
+  <nav role="tablist"><button role="tab" data-t="stories" aria-selected="true">Stories</button><button role="tab" data-t="ideas" aria-selected="false">Ideas</button></nav>
+  <div class="tools"><input id="q" placeholder="Search titles, sources, summaries" aria-label="Search"><div class="chips" id="chips"></div></div>
+  <section id="list"><div class="empty">Loading…</div></section>
+</main>
+<footer>Files live in <a href="https://github.com/mayank9614/deepwire/tree/main/saved-stories">saved-stories/</a> and <a href="https://github.com/mayank9614/deepwire/tree/main/ideas">ideas/</a> of this repository.</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GH='https://github.com/mayank9614/deepwire/blob/main/';
+const safe=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+let tab=location.hash==='#ideas'?'ideas':'stories',filt='All',stories=[],ideas=[],meta={};
+try{const t=localStorage.getItem('dw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncTheme=()=>$('theme').textContent=isDark()?'Light':'Dark';
+$('theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('dw-theme',t)}catch(e){}syncTheme()};syncTheme();
+const ago=s=>{const t=Date.parse(s);if(!t)return'–';const m=(Date.now()-t)/6e4;return m<60?Math.max(1,Math.round(m))+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+
+function storyCard(s){const u=safe(s.url);return `<article class="card"><div class="meta">${s.source?`<span class="chip">${esc(s.source)}</span>`:''}${s.beat?`<span>${esc(s.beat)}</span>`:''}</div>
+<h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)}</h3><p>${esc(s.summary)}</p>${s.why?`<div class="why">${esc(s.why)}</div>`:''}
+${s.file?`<a class="md" href="${esc(GH+s.file)}">Markdown file</a>`:''}</article>`}
+function ideaCard(d){const rows=[['Buyer',d.buyer],['Build',d.build],['Stack',d.stack],['Price',d.price],['Effort',d.effort],['First step',d.first_step]].filter(r=>r[1]);
+return `<article class="card"><div class="meta"><span class="chip">${esc(d.category)}</span></div><h3>${esc(d.title)}</h3><p>${esc(d.pitch)}</p>
+<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${d.based_on?`<div class="why">From: ${esc(d.based_on)}</div>`:''}${d.file?`<a class="md" href="${esc(GH+d.file)}">Markdown file</a>`:''}</article>`}
+
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+ const all=tab==='stories'?stories:ideas,key=tab==='stories'?'beat':'category';
+ const cats=['All',...new Set(all.map(x=>x[key]).filter(Boolean))];if(!cats.includes(filt))filt='All';
+ $('chips').innerHTML=cats.map(c=>`<button aria-pressed="${c===filt}">${esc(c)}</button>`).join('');
+ const q=$('q').value.trim().toLowerCase();
+ const rows=all.filter(x=>(filt==='All'||x[key]===filt)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+ if(!rows.length){$('list').innerHTML=`<div class="empty">${all.length?'Nothing matches.':'Nothing synced yet. Save stories in the Deepwire reader; they arrive here within the hour.'}</div>`;return}
+ const days={};for(const r of rows)(days[r.date||'Undated']=days[r.date||'Undated']||[]).push(r);
+ $('list').innerHTML=Object.keys(days).sort().reverse().map(d=>`<div class="day">${esc(d)}</div><div class="grid">${days[d].map(tab==='stories'?storyCard:ideaCard).join('')}</div>`).join('');
+}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;filt='All';history.replaceState(null,'','#'+(tab==='ideas'?'ideas':''));render()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.textContent;render()};
+$('q').oninput=render;
+
+const get=p=>fetch(p+'?t='+Date.now()).then(r=>r.ok?r.json():[]).catch(()=>[]);
+Promise.all([get('data/stories.json'),get('data/ideas.json'),get('data/meta.json')]).then(([s,i,m])=>{
+ stories=Array.isArray(s)?s:[];ideas=Array.isArray(i)?i:[];meta=m&&!Array.isArray(m)?m:{};
+ $('nS').textContent=stories.length;$('nI').textContent=ideas.length;$('nU').textContent=ago(meta.synced);render()});
+}
+</script>
+</body>
+</html>

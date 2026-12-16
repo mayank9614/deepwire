@@ -37,7 +37,8 @@ nav b{font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
 </style>
 <header><div class="wrap"><div class="logo"><span class="dot"></span>Deepwire</div><div class="sp"></div><button class="hb" id="theme">Dark</button></div></header>
 <nav><div class="wrap" role="tablist">
-  <button role="tab" data-t="feed" aria-selected="true">Feed<b id="cF"></b></button>
+  <button role="tab" data-t="wire" aria-selected="true">Wire<b id="cW"></b></button>
+  <button role="tab" data-t="feed" aria-selected="false">Digest<b id="cF"></b></button>
   <button role="tab" data-t="saved" aria-selected="false">Saved<b id="cS"></b></button>
   <button role="tab" data-t="ideas" aria-selected="false">Ideas<b id="cI"></b></button>
 </div></nav>
@@ -79,15 +80,31 @@ dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr)
 .md{font-size:13px;color:var(--mute)}
 .empty{padding:50px 16px;text-align:center;color:var(--mute)}
 .more{display:block;margin:26px auto 0;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--panel);min-height:44px;padding:0 14px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;padding-top:10px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column}
+.src h3{font-size:18px;display:flex;align-items:baseline;gap:8px}.src h3 a{text-decoration:none}.src h3 a:hover{color:var(--red)}
+.src h3 small{font:500 12px Inter,sans-serif;color:var(--mute)}
+.src ol{list-style:none;margin:8px 0 0;padding:0}
+.src li,.flat li{padding:9px 0;border-top:1px solid var(--line)}
+.src li a,.flat li a.t{font-weight:600;text-decoration:none;font-size:15px;line-height:1.35}.src li a:hover,.flat li a.t:hover{color:var(--red)}
+.hm{font-size:12px;color:var(--mute);margin-top:2px}.hm b{color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:2px}
+.src .all{margin-top:8px;align-self:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer}
+.flat{list-style:none;margin:10px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.flat li:first-child{border-top:0}
+.kind{font-size:11px;font-weight:700;text-transform:none;border-radius:6px;padding:1px 6px;background:var(--panel);color:var(--mute);margin-right:6px}
 footer{font-size:13px;color:var(--mute);text-align:center;padding:40px 16px}
 </style>
-<div class="tools"><input id="q" placeholder="Search titles, sources, summaries" aria-label="Search"></div>
+<div class="tools"><input id="q" placeholder="Search titles, sources, summaries" aria-label="Search"><div class="seg" id="mode" hidden><button aria-pressed="true" data-m="src">By source</button><button aria-pressed="false" data-m="latest">Latest</button></div></div>
 <div class="chips" id="chips1"></div>
 <div class="chips" id="chips2"></div>
 <section id="list"><div class="empty">Loading…</div></section>
 <button class="more" id="more" hidden>Load older days</button>
 </main>
-<footer>Claude stories arrive within the hour of each reader refresh; Gemini adds its digest every morning. Files: <a href="https://github.com/mayank9614/deepwire/tree/main/data/feed">feed</a> · <a href="https://github.com/mayank9614/deepwire/tree/main/saved-stories">saved-stories</a> · <a href="https://github.com/mayank9614/deepwire/tree/main/ideas">ideas</a></footer>
+<footer>Wire and Digest are researched by Claude every morning (deep) and evening (quick); reader refreshes arrive within the hour. Files: <a href="https://github.com/mayank9614/deepwire/tree/main/data/feed">feed</a> · <a href="https://github.com/mayank9614/deepwire/tree/main/saved-stories">saved-stories</a> · <a href="https://github.com/mayank9614/deepwire/tree/main/ideas">ideas</a></footer>
 
 <script>
 {
@@ -96,7 +113,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safe=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
 const GH='https://github.com/mayank9614/deepwire/blob/main/';
 const PAGE=7;
-let tab=['saved','ideas'].includes(location.hash.slice(1))?location.hash.slice(1):'feed';
+let tab=['feed','saved','ideas'].includes(location.hash.slice(1))?location.hash.slice(1):'wire';
+let wdays=[],wloaded={},wshown=0,wmode='src',openSrc=new Set();
+const KIND={reddit:'Reddit',blog:'Blogs',repo:'Repos & papers',paper:'Repos & papers',forum:'Forums',news:'News'};
 let f1='All',f2='All',days=[],loaded={},shown=0,stories=[],ideas=[],idx={days:[]};
 
 try{const t=localStorage.getItem('dw-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -125,7 +144,8 @@ function feedItems(){const seen=new Set(),out=[];for(const d of days.slice(0,sho
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
  const q=$('q').value.trim().toLowerCase();
- $('more').hidden=true;$('lead').hidden=true;
+ $('more').hidden=true;$('lead').hidden=true;$('mode').hidden=tab!=='wire';
+ if(tab==='wire'){renderWire(q);return}
  if(tab==='feed'){
   const all=feedItems();
   chips($('chips1'),all.length?['All','Claude','Gemini']:[],f1);
@@ -153,7 +173,30 @@ function render(){
   $('list').innerHTML=rows.length?`<div class="grid" style="padding-top:10px">${rows.map(tab==='saved'?storyCard:ideaCard).join('')}</div>`:`<div class="empty">${all.length?'Nothing matches.':tab==='saved'?'Nothing saved yet. Tap Save in the Deepwire reader.':'No ideas yet. Build them in the reader\'s Ideas tab and save them to the Library.'}</div>`;
  }
 }
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;f1=f2='All';history.replaceState(null,'','#'+(tab==='feed'?'':tab));render()};
+function ageOf(x){const t=Date.parse(x.posted)||Date.parse(x.seen);if(!t)return'';const m=(Date.now()-t)/6e4;return m<60?Math.max(1,Math.round(m))+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'}
+const tsOf=x=>Date.parse(x.posted)||Date.parse(x.seen)||0;
+function hmeta(x,withSrc){return [withSrc?`<span class="kind">${esc(KIND[x.kind]||'')}</span>${esc(x.source)}`:'',ageOf(x),x.score!=null?`<b>${x.score}</b> ${x.kind==='repo'?'stars':'points'}`:'',x.comments!=null?`${x.comments} comments`:''].filter(Boolean).join(' · ')}
+function headline(x,withSrc){const u=safe(x.url);return `<li><a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="hm">${hmeta(x,withSrc)}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}</li>`}
+function wireItems(){const seen=new Set(),out=[];for(const d of wdays.slice(0,wshown))for(const x of wloaded[d]||[]){if(seen.has(x.id))continue;seen.add(x.id);out.push(x)}return out}
+function renderWire(q){
+ const all=wireItems();
+ const kinds=['All',...new Set(all.map(x=>KIND[x.kind]).filter(Boolean))];chips($('chips1'),kinds,f1);$('chips2').innerHTML='';
+ document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===wmode));
+ const rows=all.filter(x=>(f1==='All'||KIND[x.kind]===f1)&&(!q||[x.title,x.source,x.note].join(' ').toLowerCase().includes(q)));
+ if(!rows.length){$('list').innerHTML=`<div class="empty">${all.length?'Nothing matches.':'No headlines yet. The morning run fills the Wire from subreddits, blogs, repos and forums.'}</div>`}
+ else if(wmode==='latest'){$('list').innerHTML=`<ol class="flat">${rows.sort((a,b)=>tsOf(b)-tsOf(a)).map(x=>headline(x,true)).join('')}</ol>`}
+ else{
+  const by={};rows.forEach(x=>{(by[x.source]=by[x.source]||{name:x.source,url:x.source_url,kind:x.kind,items:[]}).items.push(x)});
+  const groups=Object.values(by).map(g=>(g.items.sort((a,b)=>tsOf(b)-tsOf(a)),g.top=tsOf(g.items[0]),g)).sort((a,b)=>b.top-a.top);
+  $('list').innerHTML=`<div class="cols">${groups.map(g=>{const u=safe(g.url),open=openSrc.has(g.name)||q,list=open?g.items:g.items.slice(0,8);
+   return `<section class="src"><h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(g.name)}</a>`:esc(g.name)}<small>${esc(KIND[g.kind]||'')} · ${g.items.length}</small></h3><ol>${list.map(x=>headline(x,false)).join('')}</ol>${g.items.length>8&&!open?`<button class="all" data-src="${esc(g.name)}">Show all ${g.items.length}</button>`:''}</section>`}).join('')}</div>`;
+ }
+ $('more').hidden=wshown>=wdays.length;
+}
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;wmode=b.dataset.m;render()};
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;openSrc.add(b.dataset.src);render()});
+async function loadWire(n){const next=wdays.slice(wshown,wshown+n);await Promise.all(next.map(d=>get('data/wire/'+d+'.json').then(j=>{wloaded[d]=Array.isArray(j)?j:[]})));wshown+=next.length}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;f1=f2='All';history.replaceState(null,'','#'+(tab==='wire'?'':tab));render()};
 $('chips1').onclick=e=>{const b=e.target.closest('button');if(!b)return;f1=b.textContent;render()};
 $('chips2').onclick=e=>{const b=e.target.closest('button');if(!b)return;f2=b.textContent;render()};
 $('q').oninput=render;
@@ -162,9 +205,10 @@ const get=p=>fetch(p+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>nul
 async function loadMore(){const next=days.slice(shown,shown+PAGE);$('more').disabled=true;$('more').textContent='Loading…';
  await Promise.all(next.map(d=>get('data/feed/'+d+'.json').then(j=>{loaded[d]=Array.isArray(j)?j:[]})));
  shown+=next.length;$('more').disabled=false;$('more').textContent='Load older days';render()}
-$('more').onclick=loadMore;
+$('more').onclick=async()=>{if(tab==='wire'){$('more').disabled=true;await loadWire(2);$('more').disabled=false;render()}else loadMore()};
 
-Promise.all([get('data/feed/index.json'),get('data/stories.json'),get('data/ideas.json')]).then(async([fi,s,i])=>{
+Promise.all([get('data/feed/index.json'),get('data/stories.json'),get('data/ideas.json'),get('data/wire/index.json')]).then(async([fi,s,i,wi])=>{
+ wdays=(wi&&Array.isArray(wi.days)?wi.days:[]).map(r=>r.d).sort().reverse();$('cW').textContent=(wi&&wi.days||[]).slice(0,2).reduce((a,r)=>a+(r.n||0),0)||'';await loadWire(2);
  idx=fi&&Array.isArray(fi.days)?fi:{days:[]};days=idx.days.map(r=>r.d).sort().reverse();
  stories=Array.isArray(s)?s:[];ideas=Array.isArray(i)?i:[];
  const total=idx.days.reduce((a,r)=>a+(r.n||0),0);

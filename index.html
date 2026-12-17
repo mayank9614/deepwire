@@ -50,8 +50,12 @@ nav b{font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
 .big p{margin:0;font-size:17px;max-width:62ch;opacity:.88}
 .big .meta{color:inherit;opacity:.75}
 .strip{display:flex;flex-direction:column;gap:10px}
-.strip a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.strip a:hover{border-color:var(--red)}.strip h3{font-size:17px;margin-top:4px}
+.strip .si{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.strip .si:hover{border-color:var(--red)}.strip .si a{flex:1;display:block;text-decoration:none}.strip h3{font-size:17px;margin-top:4px}
+.save{flex:none;margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.save::before{content:"";width:9px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);opacity:.35}
+.save[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.save[aria-pressed=true]::before{opacity:1}
+.lirow{display:flex;gap:10px;align-items:flex-start}.lirow>div{flex:1}
 @media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.big{min-height:0;padding:22px}}
 </style>
 <main class="wrap">
@@ -129,9 +133,22 @@ const dayName=d=>{const t=localDay(),y=new Date(Date.now()-864e5).toLocaleDateSt
 const sig=n=>{n=Math.max(0,Math.min(10,+n||0));return `<span class="sig"><span class="bar"><i style="width:${n*10}%"></i></span>${n}/10</span>`};
 const meta=s=>[s.source&&`<span class="chip">${esc(s.source)}</span>`,s.via&&`<span class="via">${esc(s.via)}</span>`,s.beat&&`<span>${esc(s.beat)}</span>`,s.region&&`<span>${esc(s.region)}</span>`].filter(Boolean).join('');
 
-function storyCard(s){const u=safe(s.url);return `<article class="card"><div class="meta">${meta(s)}</div>
-<h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)}</h3><p>${esc(s.summary)}</p>${s.why?`<div class="why">${esc(s.why)}</div>`:''}
-${s.signal?sig(s.signal):''}${s.file?`<a class="md" href="${esc(GH+s.file)}">Markdown file</a>`:''}</article>`}
+// Saved articles: kept in this browser's local storage, keyed by URL.
+const SKEY='dw-saved',reg=new Map();
+let mine=[];try{const v=JSON.parse(localStorage.getItem(SKEY)||'[]');if(Array.isArray(v))mine=v.filter(m=>m&&safe(m.url))}catch(e){}
+const isSaved=u=>mine.some(m=>m.url===u);
+function saveBtn(x){const u=safe(x.url);if(!u)return'';reg.set(u,x);const on=isSaved(u);
+ return `<button class="save" data-save="${esc(u)}" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save'}: ${esc(x.title)}">${on?'Saved':'Save'}</button>`}
+function persist(){try{localStorage.setItem(SKEY,JSON.stringify(mine));return true}catch(e){return false}}
+function toggleSave(u){
+ if(isSaved(u))mine=mine.filter(m=>m.url!==u);
+ else{const x=reg.get(u)||{};mine.unshift({url:u,title:String(x.title||u),source:x.source||'',summary:x.summary||'',why:x.why||'',signal:x.signal||0,beat:x.beat||'',region:x.region||'',note:x.note||'',savedAt:new Date().toISOString()})}
+ return persist()}
+const savedCount=()=>{const s=new Set(mine.map(m=>m.url));return mine.length+stories.filter(x=>!s.has(safe(x.url))).length};
+
+function storyCard(s,noSave){const u=safe(s.url);return `<article class="card"><div class="meta">${meta(s)}${noSave?'':saveBtn(s)}</div>
+<h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)}</h3>${s.summary?`<p>${esc(s.summary)}</p>`:''}${s.note&&!s.summary?`<p>${esc(s.note)}</p>`:''}${s.why?`<div class="why">${esc(s.why)}</div>`:''}
+${s.signal?sig(s.signal):''}${s.file?`<a class="md" href="${esc(GH+s.file)}">Markdown file</a>`:''}${s.savedAt?`<div class="md">Saved ${esc(ago(s.savedAt))} in this browser</div>`:''}</article>`}
 function ideaCard(d){const rows=[['Buyer',d.buyer],['Build',d.build],['Stack',d.stack],['Price',d.price],['Effort',d.effort],['First step',d.first_step]].filter(r=>r[1]);
 return `<article class="card"><div class="meta"><span class="chip">${esc(d.category)}</span><span>${esc(d.date)}</span></div><h3>${esc(d.title)}</h3><p>${esc(d.pitch)}</p>
 <dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${d.based_on?`<div class="why">From: ${esc(d.based_on)}</div>`:''}${d.file?`<a class="md" href="${esc(GH+d.file)}">Markdown file</a>`:''}</article>`}
@@ -159,24 +176,25 @@ function render(){
    const first=ds[0],top=by[first];let leadDay='';
    if(!q&&f1==='All'&&f2==='All'&&top.length>=3){
     const L=top[0],u=safe(L.url);$('lead').hidden=false;
-    $('lead').innerHTML=`<div class="big"><div class="meta">${meta(L)}</div><h2>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(L.title)}</a>`:esc(L.title)}</h2><p>${esc(L.summary)}</p>${L.why?`<p style="border-left:3px solid var(--red);padding-left:12px">${esc(L.why)}</p>`:''}${sig(L.signal)}</div>
-    <div class="strip">${top.slice(1,5).map(x=>`<a href="${esc(safe(x.url)||'#')}" target="_blank" rel="noopener"><div class="meta">${meta(x)}</div><h3>${esc(x.title)}</h3></a>`).join('')}</div>`;
+    $('lead').innerHTML=`<div class="big"><div class="meta">${meta(L)}${saveBtn(L)}</div><h2>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(L.title)}</a>`:esc(L.title)}</h2><p>${esc(L.summary)}</p>${L.why?`<p style="border-left:3px solid var(--red);padding-left:12px">${esc(L.why)}</p>`:''}${sig(L.signal)}</div>
+    <div class="strip">${top.slice(1,5).map(x=>`<div class="si"><a href="${esc(safe(x.url)||'#')}" target="_blank" rel="noopener"><div class="meta">${meta(x)}</div><h3>${esc(x.title)}</h3></a>${saveBtn(x)}</div>`).join('')}</div>`;
     by[first]=top.slice(5);leadDay=first;
    }
    $('list').innerHTML=ds.map(d=>by[d].length?`<div class="day">${esc(dayName(d))}<span>${by[d].length} ${d===leadDay?'more ':''}${by[d].length===1?'story':'stories'}</span></div><div class="grid">${by[d].map(storyCard).join('')}</div>`:'').join('');
   }
   $('more').hidden=shown>=days.length;
  }else{
-  const all=tab==='saved'?stories:ideas,key=tab==='saved'?'beat':'category';
+  const local=new Set(mine.map(m=>m.url));
+  const all=tab==='saved'?[...mine,...stories.filter(x=>!local.has(safe(x.url))).map(x=>Object.assign({fromRepo:1},x))]:ideas,key=tab==='saved'?'beat':'category';
   chips($('chips1'),['All',...new Set(all.map(x=>x[key]).filter(Boolean))],f1);$('chips2').innerHTML='';
   const rows=all.filter(x=>(f1==='All'||x[key]===f1)&&match(x,q));
-  $('list').innerHTML=rows.length?`<div class="grid" style="padding-top:10px">${rows.map(tab==='saved'?storyCard:ideaCard).join('')}</div>`:`<div class="empty">${all.length?'Nothing matches.':tab==='saved'?'Nothing saved yet. Tap Save in the Deepwire reader.':'No ideas yet. Build them in the reader\'s Ideas tab and save them to the Library.'}</div>`;
+  $('list').innerHTML=rows.length?`<div class="grid" style="padding-top:10px">${rows.map(x=>tab==='saved'?storyCard(x,x.fromRepo):ideaCard(x)).join('')}</div>`:`<div class="empty">${all.length?'Nothing matches.':tab==='saved'?'Nothing saved yet. Tap Save on any story or headline to keep it here.':'No ideas yet. Build them in the reader\'s Ideas tab and save them to the Library.'}</div>`;
  }
 }
 function ageOf(x){const t=Date.parse(x.posted)||Date.parse(x.seen);if(!t)return'';const m=(Date.now()-t)/6e4;return m<60?Math.max(1,Math.round(m))+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'}
 const tsOf=x=>Date.parse(x.posted)||Date.parse(x.seen)||0;
 function hmeta(x,withSrc){return [withSrc?`<span class="kind">${esc(KIND[x.kind]||'')}</span>${esc(x.source)}`:'',ageOf(x),x.score!=null?`<b>${x.score}</b> ${x.kind==='repo'?'stars':'points'}`:'',x.comments!=null?`${x.comments} comments`:''].filter(Boolean).join(' · ')}
-function headline(x,withSrc){const u=safe(x.url);return `<li><a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="hm">${hmeta(x,withSrc)}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}</li>`}
+function headline(x,withSrc){const u=safe(x.url);return `<li><div class="lirow"><div><a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="hm">${hmeta(x,withSrc)}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}</div>${saveBtn(x)}</div></li>`}
 function wireItems(){const seen=new Set(),out=[];for(const d of wdays.slice(0,wshown))for(const x of wloaded[d]||[]){if(seen.has(x.id))continue;seen.add(x.id);out.push(x)}return out}
 function renderWire(q){
  const all=wireItems();
@@ -195,6 +213,12 @@ function renderWire(q){
 }
 $('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;wmode=b.dataset.m;render()};
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;openSrc.add(b.dataset.src);render()});
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;e.preventDefault();
+ const u=b.dataset.save,ok=toggleSave(u);$('cS').textContent=savedCount()||'';
+ if(!ok){b.textContent='Couldn\u2019t save';return}
+ if(tab==='saved'){render();return}
+ const on=isSaved(u),t=(reg.get(u)||{}).title||'';
+ document.querySelectorAll('[data-save]').forEach(x=>{if(x.dataset.save===u){x.setAttribute('aria-pressed',on);x.textContent=on?'Saved':'Save';x.setAttribute('aria-label',(on?'Remove from saved':'Save')+': '+t)}})});
 async function loadWire(n){const next=wdays.slice(wshown,wshown+n);await Promise.all(next.map(d=>get('data/wire/'+d+'.json').then(j=>{wloaded[d]=Array.isArray(j)?j:[]})));wshown+=next.length}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;f1=f2='All';history.replaceState(null,'','#'+(tab==='wire'?'':tab));render()};
 $('chips1').onclick=e=>{const b=e.target.closest('button');if(!b)return;f1=b.textContent;render()};
@@ -212,7 +236,7 @@ Promise.all([get('data/feed/index.json'),get('data/stories.json'),get('data/idea
  idx=fi&&Array.isArray(fi.days)?fi:{days:[]};days=idx.days.map(r=>r.d).sort().reverse();
  stories=Array.isArray(s)?s:[];ideas=Array.isArray(i)?i:[];
  const total=idx.days.reduce((a,r)=>a+(r.n||0),0);
- $('cF').textContent=total||'';$('cS').textContent=stories.length||'';$('cI').textContent=ideas.length||'';
+ $('cF').textContent=total||'';$('cS').textContent=savedCount()||'';$('cI').textContent=ideas.length||'';
  $('stats').innerHTML=`<span><b>${total}</b>stories in the feed</span><span><b>${days.length}</b>days kept</span><span><b>${esc(ago(idx.updated))}</b>last update</span>`;
  await loadMore();
 });

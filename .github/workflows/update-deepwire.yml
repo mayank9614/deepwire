@@ -1,0 +1,52 @@
+name: Update Deepwire
+
+on:
+  schedule:
+    # Twice daily in IST (UTC+5:30): 06:30 IST (01:00 UTC) and 21:00 IST (15:30 UTC)
+    - cron: "0 1 * * *"
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: deepwire-update
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch latest headlines
+        run: node tools/fetch_latest.mjs
+
+      - name: Commit, push, and trigger Pages build if updated
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
+            echo "No new items to commit."
+            exit 0
+          fi
+          STAMP=$(TZ=Asia/Kolkata date "+%Y-%m-%d %H:%M IST")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Deepwire auto-fetch ${STAMP}"
+          git push origin main
+          echo "Triggering GitHub Pages rebuild..."
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent || true

@@ -73,7 +73,20 @@ async function getText(url, timeoutMs = 20000) {
 // https://www.reddit.com/prefs/apps (create a "script" app).
 const REDDIT_CLIENT_ID = process.env.REDDIT_CLIENT_ID;
 const REDDIT_CLIENT_SECRET = process.env.REDDIT_CLIENT_SECRET;
-const REDDIT_SUBS = (process.env.REDDIT_SUBS || "LocalLLaMA,MachineLearning,ClaudeAI,singularity")
+const DEFAULT_REDDIT_SUBS = [
+  // Local & open-weight models
+  "LocalLLaMA", "LocalLLM", "ollama", "OpenWebUI", "DeepSeek", "Qwen", "MistralAI",
+  // Coding agents & workflows
+  "ClaudeCode", "ClaudeAI", "claude", "codex", "cursor", "ChatGPTCoding", "vibecoding",
+  // Agents, frameworks & MCP
+  "AI_Agents", "LLMDevs", "LangChain", "AutoGenAI", "crewai", "mcp",
+  // Frontier labs
+  "OpenAI", "Anthropic", "GeminiAI", "ChatGPT",
+  // Research & ecosystem
+  "MachineLearning", "learnmachinelearning", "singularity",
+  "ArtificialIntelligence", "ArtificialInteligence", "artificial",
+];
+const REDDIT_SUBS = (process.env.REDDIT_SUBS || DEFAULT_REDDIT_SUBS.join(","))
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
@@ -81,7 +94,8 @@ const REDDIT_SUBS = (process.env.REDDIT_SUBS || "LocalLLaMA,MachineLearning,Clau
 let _redditToken = null;
 let _redditTokenExp = 0;
 
-const TARGET_REDDIT_SUBS = /^(LocalLLaMA|MachineLearning|ClaudeAI|singularity|codex|OpenAI|GeminiAI|ChatGPT|ArtificialIntelligence|LLMDevs|cursor|Anthropic|DeepSeek|Qwen|ClaudeCode|AI_Agents)$/i;
+const TARGET_REDDIT_SUBS = new RegExp(`^(${DEFAULT_REDDIT_SUBS.join("|")})$`, "i");
+const EXCLUDE_REDDIT_SUBS = /^(antiai|gamingnews|TibiaMMO|HENRYUK|VLC|cscareerquestions)$/i;
 
 async function redditToken() {
   if (!REDDIT_CLIENT_ID || !REDDIT_CLIENT_SECRET) {
@@ -118,35 +132,41 @@ async function subredditNew(sub, token, limit = 25) {
   return (j.data?.children || []).map((c) => c.data);
 }
 
-async function redditViaHn(days = 7, maxItems = 20) {
+async function redditViaHn(days = 30, maxItems = 40) {
   const since = Math.floor(Date.now() / 1000) - days * 86400;
-  const j = JSON.parse(
-    await getText(`https://hn.algolia.com/api/v1/search_by_date?query=reddit.com/r/&tags=story&numericFilters=created_at_i>${since}&hitsPerPage=100`)
-  );
   const out = [];
   const seenUrls = new Set();
-  for (const h of j.hits || []) {
-    const rawUrl = String(h.url || "");
-    const m = rawUrl.match(/^https?:\/\/(?:www\.|old\.)?reddit\.com\/r\/([^/]+)\/(comments|s)\/[^\s?#]+/i);
-    if (!m) continue;
-    const sub = m[1];
-    if (!TARGET_REDDIT_SUBS.test(sub) && !AI_RE.test(h.title || "")) continue;
-    const cleanUrl = rawUrl.replace(/^http:\/\//i, "https://").replace(/^https:\/\/old\.reddit\.com/i, "https://www.reddit.com");
-    if (seenUrls.has(cleanUrl)) continue;
-    seenUrls.add(cleanUrl);
-    out.push({
-      title: h.title,
-      url: cleanUrl,
-      kind: "reddit",
-      source: `r/${sub}`,
-      source_url: `https://www.reddit.com/r/${sub}/`,
-      posted: h.created_at,
-      score: h.points,
-      comments: h.num_comments,
-      note: `via HN: https://news.ycombinator.com/item?id=${h.objectID}`,
-    });
+  for (let page = 0; page < 4; page++) {
+    const j = JSON.parse(
+      await getText(`https://hn.algolia.com/api/v1/search_by_date?query=reddit.com/r/&tags=story&numericFilters=created_at_i>${since}&hitsPerPage=100&page=${page}`)
+    );
+    const hits = j.hits || [];
+    for (const h of hits) {
+      const rawUrl = String(h.url || "");
+      const m = rawUrl.match(/^https?:\/\/(?:www\.|old\.)?reddit\.com\/r\/([^/]+)\/(comments|s)\/[^\s?#]+/i);
+      if (!m) continue;
+      const sub = m[1];
+      if (EXCLUDE_REDDIT_SUBS.test(sub)) continue;
+      if (!TARGET_REDDIT_SUBS.test(sub) && !AI_RE.test(h.title || "")) continue;
+      const cleanUrl = rawUrl.replace(/^http:\/\//i, "https://").replace(/^https:\/\/old\.reddit\.com/i, "https://www.reddit.com");
+      if (seenUrls.has(cleanUrl)) continue;
+      seenUrls.add(cleanUrl);
+      out.push({
+        title: h.title,
+        url: cleanUrl,
+        kind: "reddit",
+        source: `r/${sub}`,
+        source_url: `https://www.reddit.com/r/${sub}/`,
+        posted: h.created_at,
+        score: h.points,
+        comments: h.num_comments,
+        note: `via HN: https://news.ycombinator.com/item?id=${h.objectID}`,
+      });
+      if (out.length >= maxItems) return out;
+    }
+    if (hits.length < 100) break;
   }
-  return out.slice(0, maxItems);
+  return out;
 }
 
 // ---- Arctic Shift (no-auth Reddit archive fallback) ----
@@ -374,7 +394,7 @@ async function fetchLiveWire() {
       } catch (err) {
         console.log(`      Arctic Shift unavailable (${err.message}); using HN-surfaced Reddit threads`);
       }
-      return redditViaHn(7, 20);
+      return redditViaHn(30, 40);
     }],
     ["Hacker News (front)", async () => {
       const j = JSON.parse(await getText("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30"));

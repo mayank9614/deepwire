@@ -38,6 +38,7 @@ nav b{font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
 <header><div class="wrap"><div class="logo"><span class="dot"></span>Deepwire</div><div class="sp"></div><button class="hb" id="theme">Dark</button></div></header>
 <nav><div class="wrap" role="tablist">
   <button role="tab" data-t="wire" aria-selected="true">Wire<b id="cW"></b></button>
+  <button role="tab" data-t="reddit" aria-selected="false">Reddit<b id="cR"></b></button>
   <button role="tab" data-t="feed" aria-selected="false">Digest<b id="cF"></b></button>
   <button role="tab" data-t="saved" aria-selected="false">Saved<b id="cS"></b></button>
   <button role="tab" data-t="ideas" aria-selected="false">Ideas<b id="cI"></b></button>
@@ -117,7 +118,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safe=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
 const GH='https://github.com/mayank9614/deepwire/blob/main/';
 const PAGE=7;
-let tab=['feed','saved','ideas'].includes(location.hash.slice(1))?location.hash.slice(1):'wire';
+let tab=['reddit','feed','saved','ideas'].includes(location.hash.slice(1))?location.hash.slice(1):'wire';
 let wdays=[],wloaded={},wshown=0,wmode='src',openSrc=new Set();
 const KIND={reddit:'Reddit',blog:'Blogs',repo:'Repos & papers',paper:'Repos & papers',forum:'Forums',news:'News'};
 let f1='All',f2='All',days=[],loaded={},shown=0,stories=[],ideas=[],idx={days:[]};
@@ -161,8 +162,8 @@ function feedItems(){const seen=new Set(),out=[];for(const d of days.slice(0,sho
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
  const q=$('q').value.trim().toLowerCase();
- $('more').hidden=true;$('lead').hidden=true;$('mode').hidden=tab!=='wire';
- if(tab==='wire'){renderWire(q);return}
+ $('more').hidden=true;$('lead').hidden=true;$('mode').hidden=tab!=='wire'&&tab!=='reddit';
+ if(tab==='wire'||tab==='reddit'){renderWire(q,tab==='reddit');return}
  if(tab==='feed'){
   const all=feedItems();
   chips($('chips1'),all.length?['All',...new Set(all.flatMap(x=>String(x.via||'').split(/\s*\+\s*/)).filter(Boolean))]:[],f1);
@@ -194,14 +195,18 @@ function render(){
 function ageOf(x){const t=Date.parse(x.posted)||Date.parse(x.seen);if(!t)return'';const m=(Date.now()-t)/6e4;return m<60?Math.max(1,Math.round(m))+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'}
 const tsOf=x=>Date.parse(x.posted)||Date.parse(x.seen)||0;
 function hmeta(x,withSrc){return [withSrc?`<span class="kind">${esc(KIND[x.kind]||'')}</span>${esc(x.source)}`:'',ageOf(x),x.score!=null?`<b>${x.score}</b> ${x.kind==='repo'?'stars':'points'}`:'',x.comments!=null?`${x.comments} comments`:''].filter(Boolean).join(' · ')}
-function headline(x,withSrc){const u=safe(x.url);return `<li><div class="lirow"><div><a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="hm">${hmeta(x,withSrc)}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}</div>${saveBtn(x)}</div></li>`}
+function renderNote(n){const s=String(n||'');const m=s.match(/^(via HN:\s*)(https:\/\/news\.ycombinator\.com\/item\?id=\d+)$/);if(m)return `${esc(m[1])}<a href="${esc(m[2])}" target="_blank" rel="noopener">HN discussion</a>`;return esc(s)}
+function headline(x,withSrc){const u=safe(x.url);return `<li><div class="lirow"><div><a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="hm">${hmeta(x,withSrc)}</div>${x.note?`<div class="note">${renderNote(x.note)}</div>`:''}</div>${saveBtn(x)}</div></li>`}
 function wireItems(){const seen=new Set(),out=[];for(const d of wdays.slice(0,wshown))for(const x of wloaded[d]||[]){if(seen.has(x.id))continue;seen.add(x.id);out.push(x)}return out}
-function renderWire(q){
- const all=wireItems();
- const kinds=['All',...new Set(all.map(x=>KIND[x.kind]).filter(Boolean))];chips($('chips1'),kinds,f1);$('chips2').innerHTML='';
+function renderWire(q,onlyReddit){
+ const raw=wireItems();
+ const rc=raw.filter(x=>x.kind==='reddit').length;$('cR').textContent=rc||'';
+ const all=onlyReddit?raw.filter(x=>x.kind==='reddit'):raw;
+ const chipVals=onlyReddit?['All',...new Set(all.map(x=>x.source).filter(Boolean))]:['All',...new Set(all.map(x=>KIND[x.kind]).filter(Boolean))];
+ chips($('chips1'),chipVals,f1);$('chips2').innerHTML='';
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===wmode));
- const rows=all.filter(x=>(f1==='All'||KIND[x.kind]===f1)&&(!q||[x.title,x.source,x.note].join(' ').toLowerCase().includes(q)));
- if(!rows.length){$('list').innerHTML=`<div class="empty">${all.length?'Nothing matches.':'No headlines yet. The morning run fills the Wire from subreddits, blogs, repos and forums.'}</div>`}
+ const rows=all.filter(x=>(f1==='All'||(onlyReddit?x.source===f1:KIND[x.kind]===f1))&&(!q||[x.title,x.source,x.note].join(' ').toLowerCase().includes(q)));
+ if(!rows.length){$('list').innerHTML=`<div class="empty">${all.length?'Nothing matches.':onlyReddit?'No Reddit posts loaded yet. Tap Load older days or wait for the next fetch.':'No headlines yet. The morning run fills the Wire from subreddits, blogs, repos and forums.'}</div>`}
  else if(wmode==='latest'){$('list').innerHTML=`<ol class="flat">${rows.sort((a,b)=>tsOf(b)-tsOf(a)).map(x=>headline(x,true)).join('')}</ol>`}
  else{
   const by={};rows.forEach(x=>{(by[x.source]=by[x.source]||{name:x.source,url:x.source_url,kind:x.kind,items:[]}).items.push(x)});
@@ -229,10 +234,10 @@ const get=p=>fetch(p+'?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>nul
 async function loadMore(){const next=days.slice(shown,shown+PAGE);$('more').disabled=true;$('more').textContent='Loading…';
  await Promise.all(next.map(d=>get('data/feed/'+d+'.json').then(j=>{loaded[d]=Array.isArray(j)?j:[]})));
  shown+=next.length;$('more').disabled=false;$('more').textContent='Load older days';render()}
-$('more').onclick=async()=>{if(tab==='wire'){$('more').disabled=true;await loadWire(2);$('more').disabled=false;render()}else loadMore()};
+$('more').onclick=async()=>{if(tab==='wire'||tab==='reddit'){$('more').disabled=true;await loadWire(2);$('more').disabled=false;render()}else loadMore()};
 
 Promise.all([get('data/feed/index.json'),get('data/stories.json'),get('data/ideas.json'),get('data/wire/index.json')]).then(async([fi,s,i,wi])=>{
- wdays=(wi&&Array.isArray(wi.days)?wi.days:[]).map(r=>r.d).sort().reverse();$('cW').textContent=(wi&&wi.days||[]).slice(0,2).reduce((a,r)=>a+(r.n||0),0)||'';await loadWire(2);
+ wdays=(wi&&Array.isArray(wi.days)?wi.days:[]).map(r=>r.d).sort().reverse();$('cW').textContent=(wi&&wi.days||[]).slice(0,2).reduce((a,r)=>a+(r.n||0),0)||'';await loadWire(2);$('cR').textContent=wireItems().filter(x=>x.kind==='reddit').length||'';
  idx=fi&&Array.isArray(fi.days)?fi:{days:[]};days=idx.days.map(r=>r.d).sort().reverse();
  stories=Array.isArray(s)?s:[];ideas=Array.isArray(i)?i:[];
  const total=idx.days.reduce((a,r)=>a+(r.n||0),0);

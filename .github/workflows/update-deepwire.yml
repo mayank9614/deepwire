@@ -18,7 +18,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,8 +31,25 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Fetch latest headlines
+      - name: Fetch latest headlines (Wire)
         run: node tools/fetch_latest.mjs
+
+      - name: Summarize new stories (Digest, if LLM key configured)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          LLM_VIA: ${{ vars.LLM_VIA }}
+          LLM_LIMIT: ${{ vars.LLM_LIMIT || '12' }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ] && [ -z "$OPENAI_API_KEY" ] && [ -z "$LLM_API_KEY" ]; then
+            echo "No LLM secret configured (OPENROUTER_API_KEY / LLM_API_KEY / OPENAI_API_KEY); skipping Digest summarization."
+            exit 0
+          fi
+          node tools/summarize_digest.mjs
 
       - name: Commit, push, and trigger Pages build if updated
         env:

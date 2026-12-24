@@ -165,7 +165,7 @@ function render(){
  if(tab==='wire'){renderWire(q);return}
  if(tab==='feed'){
   const all=feedItems();
-  chips($('chips1'),all.length?['All','Claude','Gemini']:[],f1);
+  chips($('chips1'),all.length?['All',...new Set(all.flatMap(x=>String(x.via||'').split(/\s*\+\s*/)).filter(Boolean))]:[],f1);
   chips($('chips2'),['All',...new Set(all.map(x=>x.beat).filter(Boolean))],f2);
   const rows=all.filter(x=>(f1==='All'||String(x.via).includes(f1))&&(f2==='All'||x.beat===f2)&&match(x,q));
   if(!rows.length){$('list').innerHTML=`<div class="empty">${all.length?'Nothing matches.':'No feed yet. Refresh the Deepwire reader, or wait for the morning Gemini digest; stories arrive here within the hour.'}</div>`;}

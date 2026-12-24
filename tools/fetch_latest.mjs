@@ -68,6 +68,114 @@ async function getText(url, timeoutMs = 20000) {
   return r.text();
 }
 
+// ---- Reddit OAuth (script app) ----
+// Requires REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET env vars from
+// https://www.reddit.com/prefs/apps (create a "script" app).
+const REDDIT_CLIENT_ID = process.env.REDDIT_CLIENT_ID;
+const REDDIT_CLIENT_SECRET = process.env.REDDIT_CLIENT_SECRET;
+const REDDIT_SUBS = (process.env.REDDIT_SUBS || "LocalLLaMA,MachineLearning,ClaudeAI,singularity")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+let _redditToken = null;
+let _redditTokenExp = 0;
+
+const TARGET_REDDIT_SUBS = /^(LocalLLaMA|MachineLearning|ClaudeAI|singularity|codex|OpenAI|GeminiAI|ChatGPT|ArtificialIntelligence|LLMDevs|cursor|Anthropic|DeepSeek|Qwen|ClaudeCode|AI_Agents)$/i;
+
+async function redditToken() {
+  if (!REDDIT_CLIENT_ID || !REDDIT_CLIENT_SECRET) {
+    throw new Error("REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET not set");
+  }
+  if (_redditToken && Date.now() < _redditTokenExp) return _redditToken;
+  const oauthUa = `deepwire:v1.0 (by /u/${process.env.REDDIT_USERNAME || "deepwire"})`;
+  const r = await fetch("https://www.reddit.com/api/v1/access_token", {
+    method: "POST",
+    headers: {
+      Authorization: "Basic " + Buffer.from(`${REDDIT_CLIENT_ID}:${REDDIT_CLIENT_SECRET}`).toString("base64"),
+      "Content-Type": "application/x-www-form-urlencoded",
+      "User-Agent": oauthUa,
+    },
+    body: "grant_type=client_credentials",
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!r.ok) throw new Error(`token HTTP ${r.status}`);
+  const j = await r.json();
+  if (!j.access_token) throw new Error("no access_token in response");
+  _redditToken = j.access_token;
+  _redditTokenExp = Date.now() + (Number(j.expires_in) || 3600) * 1000 - 60 * 1000;
+  return _redditToken;
+}
+
+async function subredditNew(sub, token, limit = 25) {
+  const oauthUa = `deepwire:v1.0 (by /u/${process.env.REDDIT_USERNAME || "deepwire"})`;
+  const r = await fetch(`https://oauth.reddit.com/r/${sub}/new?limit=${limit}&raw_json=1`, {
+    headers: { Authorization: `Bearer ${token}`, "User-Agent": oauthUa },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!r.ok) throw new Error(`r/${sub} HTTP ${r.status}`);
+  const j = await r.json();
+  return (j.data?.children || []).map((c) => c.data);
+}
+
+async function redditViaHn(days = 7, maxItems = 20) {
+  const since = Math.floor(Date.now() / 1000) - days * 86400;
+  const j = JSON.parse(
+    await getText(`https://hn.algolia.com/api/v1/search_by_date?query=reddit.com/r/&tags=story&numericFilters=created_at_i>${since}&hitsPerPage=100`)
+  );
+  const out = [];
+  const seenUrls = new Set();
+  for (const h of j.hits || []) {
+    const rawUrl = String(h.url || "");
+    const m = rawUrl.match(/^https?:\/\/(?:www\.|old\.)?reddit\.com\/r\/([^/]+)\/(comments|s)\/[^\s?#]+/i);
+    if (!m) continue;
+    const sub = m[1];
+    if (!TARGET_REDDIT_SUBS.test(sub) && !AI_RE.test(h.title || "")) continue;
+    const cleanUrl = rawUrl.replace(/^http:\/\//i, "https://").replace(/^https:\/\/old\.reddit\.com/i, "https://www.reddit.com");
+    if (seenUrls.has(cleanUrl)) continue;
+    seenUrls.add(cleanUrl);
+    out.push({
+      title: h.title,
+      url: cleanUrl,
+      kind: "reddit",
+      source: `r/${sub}`,
+      source_url: `https://www.reddit.com/r/${sub}/`,
+      posted: h.created_at,
+      score: h.points,
+      comments: h.num_comments,
+      note: `via HN: https://news.ycombinator.com/item?id=${h.objectID}`,
+    });
+  }
+  return out.slice(0, maxItems);
+}
+
+// ---- Arctic Shift (no-auth Reddit archive fallback) ----
+// https://arctic-shift.photon-reddit.com — public Reddit archive, no API key needed.
+// Returns posts in a Reddit-like shape so we can reuse the same mapping.
+const ARCTIC_BASE = process.env.ARCTIC_BASE || "https://arctic-shift.photon-reddit.com";
+
+async function arcticSubredditNew(sub, limit = 25) {
+  const url = `${ARCTIC_BASE}/api/posts/search?subreddit=${encodeURIComponent(sub)}&limit=${limit}&sort=desc`;
+  const r = await fetch(url, {
+    headers: { "User-Agent": UA, Accept: "application/json" },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!r.ok) throw new Error(`arctic r/${sub} HTTP ${r.status}`);
+  const j = await r.json();
+  const data = Array.isArray(j) ? j : j.data || [];
+  // Normalize Arctic Shift fields to Reddit's shape.
+  return data.map((p) => ({
+    title: p.title,
+    selftext: p.selftext || "",
+    permalink: p.permalink || `/r/${p.subreddit}/comments/${p.id}/`,
+    subreddit: p.subreddit || sub,
+    created_utc: p.created_utc,
+    score: p.score,
+    num_comments: p.num_comments,
+    stickied: p.stickied || false,
+  }));
+}
+
 function parseFeed(xml, limit = 20) {
   const items = [];
   const blocks = xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi) || [];
@@ -213,6 +321,61 @@ async function fetchLiveWire() {
   const sinceSec = Math.floor(Date.now() / 1000) - 48 * 3600;
   const collected = [];
   const tasks = [
+    ["Reddit (r/*)", async () => {
+      // Priority: 1) Official Reddit OAuth (if creds set), 2) Arctic Shift archive, 3) HN-surfaced Reddit threads.
+      if (REDDIT_CLIENT_ID && REDDIT_CLIENT_SECRET) {
+        try {
+          const token = await redditToken();
+          const out = [];
+          for (const sub of REDDIT_SUBS) {
+            const posts = await subredditNew(sub, token, 25);
+            for (const p of posts) {
+              if (!p || p.stickied) continue;
+              if (!AI_RE.test(`${p.title} ${p.selftext || ""}`)) continue;
+              out.push({
+                title: p.title,
+                url: `https://www.reddit.com${p.permalink}`,
+                kind: "reddit",
+                source: `r/${sub}`,
+                source_url: `https://www.reddit.com/r/${sub}/`,
+                posted: new Date((p.created_utc || Date.now() / 1000) * 1000).toISOString(),
+                score: p.score,
+                comments: p.num_comments,
+                note: p.selftext ? p.selftext.replace(/\s+/g, " ").slice(0, 180) : "",
+              });
+            }
+          }
+          if (out.length) return out.slice(0, 30);
+        } catch (err) {
+          console.log(`      Reddit OAuth unavailable (${err.message}); trying fallbacks`);
+        }
+      }
+      try {
+        const out = [];
+        for (const sub of REDDIT_SUBS) {
+          const posts = await arcticSubredditNew(sub, 25);
+          for (const p of posts) {
+            if (!p || p.stickied) continue;
+            if (!AI_RE.test(`${p.title} ${p.selftext || ""}`)) continue;
+            out.push({
+              title: p.title,
+              url: `https://www.reddit.com${p.permalink}`,
+              kind: "reddit",
+              source: `r/${sub}`,
+              source_url: `https://www.reddit.com/r/${sub}/`,
+              posted: new Date((p.created_utc || Date.now() / 1000) * 1000).toISOString(),
+              score: p.score,
+              comments: p.num_comments,
+              note: p.selftext ? p.selftext.replace(/\s+/g, " ").slice(0, 180) : "",
+            });
+          }
+        }
+        if (out.length) return out.slice(0, 30);
+      } catch (err) {
+        console.log(`      Arctic Shift unavailable (${err.message}); using HN-surfaced Reddit threads`);
+      }
+      return redditViaHn(7, 20);
+    }],
     ["Hacker News (front)", async () => {
       const j = JSON.parse(await getText("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30"));
       return (j.hits || [])

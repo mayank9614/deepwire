@@ -32,6 +32,11 @@ jobs:
           node-version: "22"
 
       - name: Fetch latest headlines (Wire)
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USERNAME: ${{ vars.REDDIT_USERNAME }}
+          REDDIT_SUBS: ${{ vars.REDDIT_SUBS }}
         run: node tools/fetch_latest.mjs
 
       - name: Summarize new stories (Digest, if LLM key configured)

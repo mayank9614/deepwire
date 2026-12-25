@@ -1140,6 +1140,86 @@ footer {
 footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 footer a:hover { color: var(--accent); border-color: var(--accent); }
 .kbd-hint { font: 500 11.5px/1 var(--font-mono); color: var(--faint); }
+
+/* Cloud Sync Panel & Toast */
+.sync-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sync-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--faint);
+  flex: none;
+}
+.sync-dot.on { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16); }
+.sync-dot.err { background: var(--accent); }
+.sync-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sync-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 640px) { .sync-form { grid-template-columns: minmax(0, 1fr); } }
+.sync-form input {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-subtle);
+  font: 13.5px/1 var(--font-mono);
+}
+.sync-help {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mute);
+  grid-column: 1 / -1;
+}
+.sync-help a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.sync-help a:hover { text-decoration: underline; }
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 13px/1.3 var(--font-sans);
+  padding: 11px 16px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 40px);
+}
+.toast.ok { background: #14532d; color: #f0fdf4; }
+.toast.err { background: #7f1d1d; color: #fef2f2; }
 </style>
 </head>
 <body>
@@ -1226,6 +1306,8 @@ footer a:hover { color: var(--accent); border-color: var(--accent); }
     <div class="drawer-foot" id="drawerFoot"></div>
   </div>
 </div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -1328,24 +1410,279 @@ const toggleTheme = () => {
 $('theme').onclick = toggleTheme;
 syncTheme();
 
-// Saved items (localStorage, backward compatible with dw-saved)
+// Saved items + GitHub Cloud Sync (data/stories.json + saved-stories/*.md)
+// Token stays strictly in this browser's localStorage and only talks to api.github.com.
 const SKEY = 'dw-saved';
+const SYNC_KEY = 'dw-gh-sync';
+const DEFAULT_REPO = { owner: 'mayank9614', repo: 'deepwire', branch: 'main' };
 let mine = [];
 try { const v = JSON.parse(localStorage.getItem(SKEY) || '[]'); if (Array.isArray(v)) mine = v.filter(m => m && safe(m.url)); } catch {}
-const isSaved = u => mine.some(m => m.url === u);
+let syncCfg = null;
+try { const v = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null'); if (v && v.token) syncCfg = { ...DEFAULT_REPO, ...v }; } catch {}
+let syncFormOpen = false;
+let syncState = { busy: false, error: '' };
+let syncChain = Promise.resolve();
+let toastTimer = null;
+
+const showToast = (msg, kind = '') => {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'toast' + (kind ? ' ' + kind : '');
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+};
 const persist = () => { try { localStorage.setItem(SKEY, JSON.stringify(mine)); return true; } catch { return false; } };
-const savedCount = () => { const s = new Set(mine.map(m => m.url)); return mine.length + stories.filter(x => !s.has(safe(x.url))).length; };
-function toggleSave(u) {
-  if (isSaved(u)) mine = mine.filter(m => m.url !== u);
-  else {
-    const x = reg.get(u) || {};
-    mine.unshift({
-      url: u, title: String(x.title || u), source: x.source || '', summary: x.summary || '',
-      why: x.why || '', signal: x.signal || 0, beat: x.beat || '', region: x.region || '',
-      note: x.note || '', kind: x.kind || '', savedAt: new Date().toISOString()
-    });
+const persistSync = () => { try { if (syncCfg) localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); else localStorage.removeItem(SYNC_KEY); } catch {} };
+const allSavedItems = () => {
+  const seen = new Set(), out = [];
+  for (const x of [...stories, ...mine]) {
+    const u = safe(x && x.url);
+    if (!u || seen.has(u)) continue;
+    seen.add(u);
+    const inCloud = stories.some(s => safe(s.url) === u);
+    out.push({ ...x, url: u, inCloud });
   }
-  return persist();
+  return out.sort((a, b) => (Date.parse(b.savedAt || b.date || 0) || 0) - (Date.parse(a.savedAt || a.date || 0) || 0));
+};
+const isSaved = u => mine.some(m => m.url === u) || stories.some(s => safe(s.url) === u);
+const savedCount = () => allSavedItems().length;
+
+// UTF-8 safe base64 for GitHub Contents API
+const b64Encode = str => {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+};
+const b64Decode = b64 => {
+  const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+};
+const slugify = s => String(s || 'story').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'story';
+const storyMdPath = item => {
+  const d = String(item.savedAt || item.date || localDay()).slice(0, 10);
+  return `saved-stories/${d}-${slugify(item.title)}.md`;
+};
+const storyToMarkdown = item => [
+  `# ${item.title}`,
+  '',
+  `- **URL:** ${item.url}`,
+  item.source ? `- **Source:** ${item.source}` : '',
+  item.beat ? `- **Beat:** ${item.beat}` : '',
+  item.region ? `- **Region:** ${item.region}` : '',
+  item.signal ? `- **Signal:** ${item.signal}/10` : '',
+  `- **Saved:** ${item.savedAt || new Date().toISOString()}`,
+  '',
+  item.summary ? item.summary : (item.note ? cleanExcerpt(item.note) : ''),
+  item.why ? `\n## Why it matters\n\n${item.why}` : '',
+  ''
+].filter(l => l !== null && l !== undefined).join('\n').replace(/\n{3,}/g, '\n\n');
+
+const ghHeaders = () => ({
+  Authorization: `Bearer ${syncCfg.token}`,
+  Accept: 'application/vnd.github+json',
+  'Content-Type': 'application/json'
+});
+const ghUrl = p => `https://api.github.com/repos/${encodeURIComponent(syncCfg.owner)}/${encodeURIComponent(syncCfg.repo)}/contents/${p.split('/').map(encodeURIComponent).join('/')}`;
+
+async function ghGetFile(p) {
+  const r = await fetch(`${ghUrl(p)}?ref=${encodeURIComponent(syncCfg.branch)}&t=${Date.now()}`, { headers: ghHeaders() });
+  if (r.status === 404) return null;
+  if (!r.ok) {
+    const msg = (await r.json().catch(() => ({}))).message || `HTTP ${r.status}`;
+    throw new Error(msg);
+  }
+  const j = await r.json();
+  return { sha: j.sha, text: b64Decode(j.content || '') };
+}
+async function ghPutFile(p, text, message, sha) {
+  const body = { message, content: b64Encode(text), branch: syncCfg.branch };
+  if (sha) body.sha = sha;
+  const r = await fetch(ghUrl(p), { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) });
+  if (!r.ok) {
+    const err = new Error((await r.json().catch(() => ({}))).message || `HTTP ${r.status}`);
+    err.status = r.status;
+    throw err;
+  }
+  return r.json();
+}
+async function ghDeleteFile(p, message, sha) {
+  if (!sha) {
+    const cur = await ghGetFile(p);
+    if (!cur) return;
+    sha = cur.sha;
+  }
+  const r = await fetch(ghUrl(p), {
+    method: 'DELETE',
+    headers: ghHeaders(),
+    body: JSON.stringify({ message, sha, branch: syncCfg.branch })
+  });
+  if (!r.ok && r.status !== 404) {
+    const msg = (await r.json().catch(() => ({}))).message || `HTTP ${r.status}`;
+    throw new Error(msg);
+  }
+}
+
+const enqueueSync = fn => {
+  syncChain = syncChain.then(fn, fn);
+  return syncChain;
+};
+
+async function pullCloudStories(silent = true) {
+  if (!syncCfg) return;
+  syncState.busy = true;
+  if (!silent && tab === 'saved') render();
+  try {
+    const f = await ghGetFile('data/stories.json');
+    if (f) {
+      const arr = JSON.parse(f.text);
+      if (Array.isArray(arr)) stories = arr.filter(x => x && safe(x.url));
+    }
+    syncCfg.lastSync = new Date().toISOString();
+    syncState.error = '';
+    persistSync();
+    if (!silent) showToast(`Synced ${stories.length} saved article${stories.length === 1 ? '' : 's'} from GitHub`, 'ok');
+  } catch (err) {
+    syncState.error = err.message;
+    if (!silent) showToast(`GitHub sync failed: ${err.message}`, 'err');
+  } finally {
+    syncState.busy = false;
+    updateCounters();
+    if (tab === 'saved' || !silent) render();
+  }
+}
+
+function updateSaveButtons(u) {
+  const on = isSaved(u);
+  document.querySelectorAll(`[data-save="${CSS.escape(u)}"]`).forEach(x => {
+    x.setAttribute('aria-pressed', on);
+    x.textContent = on ? 'Saved' : 'Save';
+  });
+  updateCounters();
+}
+
+async function pushStoriesToCloud(updater, mdAction, okMsg) {
+  if (!syncCfg) return;
+  return enqueueSync(async () => {
+    syncState.busy = true;
+    try {
+      let attempt = 0;
+      while (attempt < 2) {
+        attempt++;
+        const f = await ghGetFile('data/stories.json');
+        const list = f ? JSON.parse(f.text) : [];
+        const safeList = Array.isArray(list) ? list : [];
+        const { next, md } = updater(safeList);
+        try {
+          if (md && md.op === 'put') {
+            const existingMd = await ghGetFile(md.path);
+            await ghPutFile(md.path, md.content, md.message, existingMd ? existingMd.sha : undefined);
+          } else if (md && md.op === 'delete') {
+            await ghDeleteFile(md.path, md.message);
+          }
+          await ghPutFile('data/stories.json', JSON.stringify(next, null, 2) + '\n', okMsg, f ? f.sha : undefined);
+          stories = next;
+          syncCfg.lastSync = new Date().toISOString();
+          syncState.error = '';
+          persistSync();
+          showToast(`${okMsg} ✓`, 'ok');
+          break;
+        } catch (err) {
+          if (err.status === 409 && attempt === 1) continue;
+          throw err;
+        }
+      }
+    } catch (err) {
+      syncState.error = err.message;
+      showToast(`Saved locally — GitHub sync failed: ${err.message}`, 'err');
+    } finally {
+      syncState.busy = false;
+      updateCounters();
+      if (tab === 'saved') render();
+    }
+  });
+}
+
+function toggleSave(u) {
+  const already = isSaved(u);
+  if (already) {
+    const prevCloud = stories.find(s => safe(s.url) === u);
+    const prevLocal = mine.find(m => m.url === u);
+    mine = mine.filter(m => m.url !== u);
+    stories = stories.filter(s => safe(s.url) !== u);
+    const ok = persist();
+    if (syncCfg) {
+      const target = prevCloud || prevLocal;
+      const mdPath = prevCloud && prevCloud.file ? prevCloud.file : null;
+      showToast('Removing from GitHub…');
+      pushStoriesToCloud(
+        list => ({
+          next: list.filter(s => safe(s.url) !== u),
+          md: mdPath ? { op: 'delete', path: mdPath, message: `Remove saved story: ${String((target && target.title) || u).slice(0, 60)}` } : null
+        }),
+        null,
+        `Remove saved story`
+      );
+    } else {
+      showToast('Removed from Saved');
+    }
+    return ok;
+  }
+
+  const x = reg.get(u) || {};
+  const item = {
+    url: u,
+    title: String(x.title || u),
+    source: x.source || '',
+    summary: x.summary || (x.note && !/^via HN:|^link:/.test(x.note) ? cleanExcerpt(x.note) : ''),
+    why: x.why || '',
+    signal: x.signal || 0,
+    beat: x.beat || '',
+    region: x.region || '',
+    date: x.date || String(x.posted || '').slice(0, 10) || localDay(),
+    tags: Array.isArray(x.tags) ? x.tags : [],
+    savedAt: new Date().toISOString()
+  };
+  item.file = storyMdPath(item);
+  mine.unshift(item);
+  const ok = persist();
+  if (syncCfg) {
+    showToast('Saving to GitHub…');
+    pushStoriesToCloud(
+      list => ({
+        next: [item, ...list.filter(s => safe(s.url) !== u)],
+        md: { op: 'put', path: item.file, content: storyToMarkdown(item), message: `Save story: ${item.title.slice(0, 60)}` }
+      }),
+      null,
+      'Saved to GitHub'
+    );
+  } else {
+    showToast('Saved locally — connect GitHub Sync in Saved tab for cloud access');
+  }
+  return ok;
+}
+
+async function pushAllLocalToCloud() {
+  if (!syncCfg) return;
+  const cloudUrls = new Set(stories.map(s => safe(s.url)));
+  const missing = mine.filter(m => !cloudUrls.has(safe(m.url)));
+  if (!missing.length) { showToast('All local saves are already in GitHub ✓', 'ok'); return; }
+  showToast(`Pushing ${missing.length} local save${missing.length === 1 ? '' : 's'} to GitHub…`);
+  for (const raw of missing) {
+    const item = { ...raw, file: raw.file || storyMdPath(raw) };
+    await pushStoriesToCloud(
+      list => ({
+        next: [item, ...list.filter(s => safe(s.url) !== item.url)],
+        md: { op: 'put', path: item.file, content: storyToMarkdown(item), message: `Save story: ${item.title.slice(0, 60)}` }
+      }),
+      null,
+      `Synced ${item.title.slice(0, 32)}`
+    );
+  }
 }
 
 // Helpers
@@ -1493,6 +1830,7 @@ $('drawerBackdrop').onclick = e => { if (e.target === $('drawerBackdrop')) close
 function storyCard(s, noSave) {
   const u = register(s);
   const metaParts = [
+    s.inCloud ? `<span class="badge b-repo">In GitHub</span>` : (tab === 'saved' ? `<span class="badge b-outline">Local only</span>` : ''),
     s.source && `<span class="badge b-outline">${esc(s.source)}</span>`,
     s.via && `<span class="badge b-accent">${esc(s.via)}</span>`,
     s.beat && `<span>${esc(s.beat)}</span>`,
@@ -1923,15 +2261,50 @@ function renderWire(q) {
 }
 
 function renderSaved(q) {
-  const localUrls = new Set(mine.map(m => m.url));
-  const all = [...mine, ...stories.filter(x => !localUrls.has(safe(x.url))).map(x => ({ ...x, fromRepo: 1 }))];
+  const all = allSavedItems();
   const rows = all.filter(x => matchQ(x, q));
+  const cloudCount = all.filter(x => x.inCloud).length;
+  const localOnly = all.filter(x => !x.inCloud).length;
+
+  const syncDotCls = syncState.error ? 'err' : (syncCfg ? 'on' : '');
+  const syncMsg = syncCfg
+    ? (syncState.busy
+        ? `Syncing with <strong>${esc(syncCfg.owner)}/${esc(syncCfg.repo)}</strong>…`
+        : syncState.error
+          ? `Cloud sync error: ${esc(syncState.error)}`
+          : `Cloud sync active · <strong>${esc(syncCfg.owner)}/${esc(syncCfg.repo)}</strong>${syncCfg.lastSync ? ` · synced ${esc(ago(syncCfg.lastSync))}` : ''}`)
+    : `Viewing <strong>${cloudCount}</strong> cloud-saved &amp; <strong>${localOnly}</strong> browser-only articles. Connect GitHub to sync every Save to the repo.`;
+
+  const syncPanel = `<section class="sync-panel" aria-label="GitHub Cloud Sync">
+    <div class="sync-row">
+      <div class="sync-status"><span class="sync-dot ${syncDotCls}"></span><span>${syncMsg}</span></div>
+      <div class="sync-actions">
+        ${syncCfg ? `
+          ${localOnly ? `<button class="btn-xs" id="pushLocalBtn">Push ${localOnly} local → GitHub</button>` : ''}
+          <button class="btn-xs" id="syncNowBtn">${syncState.busy ? 'Syncing…' : 'Sync now'}</button>
+          <button class="btn-xs" id="disconnectSyncBtn">Disconnect</button>
+        ` : `<button class="btn-primary" id="openSyncBtn">${syncFormOpen ? 'Cancel' : 'Connect GitHub Sync'}</button>`}
+      </div>
+    </div>
+    ${!syncCfg && syncFormOpen ? `<form class="sync-form" id="syncForm">
+      <input id="ghTokenInput" type="password" autocomplete="off" placeholder="github_pat_… (Contents: Read & write on deepwire)" aria-label="GitHub Personal Access Token" required>
+      <button class="btn-primary" type="submit">Save &amp; Connect</button>
+      <p class="sync-help">
+        Stored <strong>only</strong> in this browser's localStorage and sent only to <code>api.github.com</code>.
+        Create a fine-grained token at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Token Settings ↗</a>
+        with access to <code>mayank9614/deepwire</code> → <strong>Contents: Read and write</strong>.
+        Once connected, every click on <strong>Save</strong> writes <code>data/stories.json</code> + a Markdown file in <code>saved-stories/</code>, making it visible on every device.
+      </p>
+    </form>` : ''}
+  </section>`;
+
   $('content').innerHTML = `
     <div class="sec-head">
-      <h2>Saved Reading List <small>${rows.length} saved in this browser</small></h2>
+      <h2>Saved Reading List <small>${rows.length} total · ${cloudCount} in GitHub</small></h2>
       ${all.length ? `<button class="btn-secondary" id="exportSaved">Export Markdown</button>` : ''}
     </div>
-    ${rows.length ? `<div class="cards-grid">${rows.map(x => storyCard(x, x.fromRepo)).join('')}</div>` : `<div class="empty">Your reading list is empty. Tap <strong>Save</strong> on any briefing story, paper, repo, or Reddit thread to keep it here.</div>`}
+    ${syncPanel}
+    ${rows.length ? `<div class="cards-grid">${rows.map(x => storyCard(x, false)).join('')}</div>` : `<div class="empty">Your reading list is empty. Tap <strong>Save</strong> on any briefing story, paper, repo, or Reddit thread to keep it here${syncCfg ? ' and sync it straight to GitHub' : ''}.</div>`}
   `;
   $('more').hidden = true;
 }
@@ -2013,23 +2386,58 @@ document.addEventListener('click', e => {
     e.preventDefault();
     const u = saveb.dataset.save;
     if (!toggleSave(u)) { saveb.textContent = 'Error'; return; }
-    $('cS').textContent = savedCount() || '';
     if (tab === 'saved') { render(); return; }
-    const on = isSaved(u);
-    document.querySelectorAll(`[data-save="${CSS.escape(u)}"]`).forEach(x => {
-      x.setAttribute('aria-pressed', on);
-      x.textContent = on ? 'Saved' : 'Save';
-    });
+    updateSaveButtons(u);
+    return;
+  }
+
+  if (e.target.id === 'openSyncBtn') { syncFormOpen = !syncFormOpen; render(); if (syncFormOpen) $('ghTokenInput')?.focus(); return; }
+  if (e.target.id === 'syncNowBtn') { pullCloudStories(false); return; }
+  if (e.target.id === 'pushLocalBtn') { pushAllLocalToCloud(); return; }
+  if (e.target.id === 'disconnectSyncBtn') {
+    syncCfg = null; syncState = { busy: false, error: '' }; syncFormOpen = false; persistSync();
+    showToast('Disconnected GitHub Sync');
+    render();
     return;
   }
 
   if (e.target.id === 'exportSaved') {
-    const md = '# Deepwire Saved Reading List\n\n' + mine.map(m => `- [${m.title}](${m.url}) — *${m.source || 'Deepwire'}*${m.summary ? '\n  ' + m.summary : ''}`).join('\n');
+    const items = allSavedItems();
+    const md = '# Deepwire Saved Reading List\n\n' + items.map(m => `- [${m.title}](${m.url}) — *${m.source || 'Deepwire'}*${m.summary ? '\n  ' + m.summary : ''}`).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
     a.download = `deepwire-saved-${localDay()}.md`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+});
+
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'syncForm') return;
+  e.preventDefault();
+  const tok = ($('ghTokenInput')?.value || '').trim();
+  if (!tok) return;
+  syncCfg = { ...DEFAULT_REPO, token: tok };
+  syncState = { busy: true, error: '' };
+  render();
+  try {
+    const f = await ghGetFile('data/stories.json');
+    if (f) {
+      const arr = JSON.parse(f.text);
+      if (Array.isArray(arr)) stories = arr.filter(x => x && safe(x.url));
+    }
+    syncCfg.lastSync = new Date().toISOString();
+    syncFormOpen = false;
+    persistSync();
+    showToast('GitHub Sync connected ✓', 'ok');
+  } catch (err) {
+    syncCfg = null;
+    syncState.error = err.message;
+    persistSync();
+    showToast(`Could not connect: ${err.message}`, 'err');
+  } finally {
+    syncState.busy = false;
+    render();
   }
 });
 
@@ -2079,6 +2487,7 @@ Promise.all([
   ideas = Array.isArray(i) ? i : [];
   await Promise.all([loadFeed(PAGE), loadWire(2)]);
   render();
+  if (syncCfg) pullCloudStories(true);
 });
 }
 </script>

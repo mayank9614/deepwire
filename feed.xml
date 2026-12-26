@@ -249,7 +249,7 @@
       <description>&lt;p&gt;Users report that Claude Opus 5.6 is triggering false-positive safety guardrails during benign tasks, such as genealogy research. Discussions suggest the model may be over-interpreting its internal safety constraints, leading to unexpected refusals.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When building agentic workflows, anticipate &amp;apos;refusal drift&amp;apos; where models become overly cautious; implement robust fallback logic or human-in-the-loop verification for sensitive tasks.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Users report scientific reasoning regressions in Claude 3.5 Opus</title>
+      <title>r/Anthropic thread warns against using Opus 5.6 for science</title>
       <link>https://www.reddit.com/r/Anthropic/comments/1yqny7n/do_not_use_opus_56_for_science/</link>
       <guid isPermaLink="false">deepwire-c79d1d9ea2ce</guid>
       <pubDate>Sat, 26 Dec 2026 05:17:43 GMT</pubDate>
@@ -257,7 +257,7 @@
       <category>claude</category>
       <category>benchmarking</category>
       <category>llm-reliability</category>
-      <description>&lt;p&gt;Community reports suggest that the latest version of Claude 3.5 Opus exhibits performance regressions in scientific reasoning tasks compared to previous iterations. Users are advising caution when utilizing the model for complex analytical or research-heavy workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Always benchmark new model versions against your specific domain tasks before migrating production pipelines, as performance can fluctuate across updates.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/Anthropic · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+      <description>&lt;p&gt;A Hacker News-linked r/Anthropic thread titled &amp;apos;Do not use Opus 5.6 for science&amp;apos; drew 23 points raising concerns about using Claude Opus 5.6 for scientific research workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Always benchmark new model versions against your specific domain tasks before migrating production pipelines, as performance can fluctuate across updates.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/Anthropic · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>World2Code: Improving World Model Consistency via Video Diffusion</title>

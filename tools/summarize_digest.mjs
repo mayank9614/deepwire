@@ -183,42 +183,57 @@ function stripHtml(s) {
     .trim();
 }
 
-async function fetchSnippet(url) {
-  if (!url || !url.startsWith("https://")) return "";
-  if (/\.pdf(\?|$)/i.test(url)) return "";
+async function fetchHnDiscussion(hnId, maxComments = 6) {
   try {
-    // Use HN Algolia JSON for HN item links instead of scraping HTML
-    const hn = url.match(/news\.ycombinator\.com\/item\?id=(\d+)/);
-    if (hn) {
-      const r = await fetch(`https://hn.algolia.com/api/v1/items/${hn[1]}`, {
-        headers: { "User-Agent": UA },
-        signal: AbortSignal.timeout(6000),
-      });
-      if (!r.ok) return "";
-      const j = await r.json();
-      const top = (j.children || [])
-        .slice(0, 3)
-        .map((c) => stripHtml(c.text).slice(0, 220))
-        .filter(Boolean)
-        .join(" | ");
-      return [j.text ? stripHtml(j.text).slice(0, 400) : "", top ? `Top comments: ${top}` : ""].filter(Boolean).join(" ").slice(0, 900);
-    }
+    const r = await fetch(`https://hn.algolia.com/api/v1/items/${hnId}`, {
+      headers: { "User-Agent": UA },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!r.ok) return { body: "", comments: [] };
+    const j = await r.json();
+    const body = j.text ? stripHtml(j.text).slice(0, 500) : "";
+    const comments = (j.children || [])
+      .map((c) => stripHtml(c.text))
+      .filter((t) => t.length >= 30)
+      .slice(0, maxComments)
+      .map((t) => t.slice(0, 280));
+    return { body, comments };
+  } catch {
+    return { body: "", comments: [] };
+  }
+}
 
+async function fetchSnippet(url, note = "") {
+  if (!url || !url.startsWith("https://")) return { snippet: "", discussion: "" };
+  if (/\.pdf(\?|$)/i.test(url)) return { snippet: "", discussion: "" };
+
+  // Pull HN discussion even when the primary URL is a Reddit post surfaced via HN
+  const hnFromUrl = url.match(/news\.ycombinator\.com\/item\?id=(\d+)/);
+  const hnFromNote = String(note || "").match(/news\.ycombinator\.com\/item\?id=(\d+)/);
+  const hnId = (hnFromUrl && hnFromUrl[1]) || (hnFromNote && hnFromNote[1]) || "";
+  if (hnId) {
+    const hn = await fetchHnDiscussion(hnId, 6);
+    const discussion = hn.comments.length ? hn.comments.map((c, i) => `Comment ${i + 1}: ${c}`).join("\n") : "";
+    if (hnFromUrl) return { snippet: hn.body, discussion };
+    return { snippet: hn.body, discussion };
+  }
+
+  try {
     const r = await fetch(url, {
       headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,text/plain;q=0.9" },
       redirect: "follow",
       signal: AbortSignal.timeout(7000),
     });
-    if (!r.ok) return "";
+    if (!r.ok) return { snippet: "", discussion: "" };
     const ct = r.headers.get("content-type") || "";
-    if (!/text\/html|text\/plain|xhtml/i.test(ct)) return "";
+    if (!/text\/html|text\/plain|xhtml/i.test(ct)) return { snippet: "", discussion: "" };
     const html = (await r.text()).slice(0, 120000);
     const desc = (html.match(/<meta[^>]+(?:name|property)=["'](?:og:)?description["'][^>]+content=["']([^"']+)["']/i) || [])[1] || "";
     const main = (html.match(/<(?:article|main)[^>]*>([\s\S]*?)<\/(?:article|main)>/i) || [])[1] || html;
-    const body = stripHtml(main).slice(0, 900);
-    return [stripHtml(desc), body].filter(Boolean).join(" — ").slice(0, 1000);
+    const body = stripHtml(main).slice(0, 1000);
+    return { snippet: [stripHtml(desc), body].filter(Boolean).join(" — ").slice(0, 1100), discussion: "" };
   } catch {
-    return "";
+    return { snippet: "", discussion: "" };
   }
 }
 
@@ -362,7 +377,7 @@ function extractJson(raw) {
   return JSON.parse(m[0]);
 }
 
-async function callLlm(cfg, systemPrompt, userPrompt) {
+async function callLlmOnce(cfg, systemPrompt, userPrompt) {
   if (cfg.nativeOllama) {
     const r = await fetch(`${cfg.baseUrl}/api/chat`, {
       method: "POST",
@@ -372,7 +387,7 @@ async function callLlm(cfg, systemPrompt, userPrompt) {
         stream: false,
         think: false,
         format: "json",
-        options: { temperature: 0.2, num_predict: 420 },
+        options: { temperature: 0.15, num_predict: 450 },
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -380,7 +395,11 @@ async function callLlm(cfg, systemPrompt, userPrompt) {
       }),
       signal: AbortSignal.timeout(90000),
     });
-    if (!r.ok) throw new Error(`Ollama HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
+    if (!r.ok) {
+      const err = new Error(`Ollama HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
+      err.status = r.status;
+      throw err;
+    }
     const j = await r.json();
     return j.message?.content || "";
   }
@@ -400,8 +419,8 @@ async function callLlm(cfg, systemPrompt, userPrompt) {
     headers,
     body: JSON.stringify({
       model: cfg.model,
-      temperature: 0.2,
-      max_tokens: 450,
+      temperature: 0.15,
+      max_tokens: 480,
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt },
@@ -409,22 +428,58 @@ async function callLlm(cfg, systemPrompt, userPrompt) {
     }),
     signal: AbortSignal.timeout(60000),
   });
-  if (!r.ok) throw new Error(`LLM HTTP ${r.status}: ${(await r.text()).slice(0, 240)}`);
+  if (!r.ok) {
+    const err = new Error(`LLM HTTP ${r.status}: ${(await r.text()).slice(0, 240)}`);
+    err.status = r.status;
+    throw err;
+  }
   const j = await r.json();
   return j.choices?.[0]?.message?.content || "";
 }
 
+async function callLlm(cfg, systemPrompt, userPrompt, retries = 2) {
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await callLlmOnce(cfg, systemPrompt, userPrompt);
+    } catch (err) {
+      lastErr = err;
+      const retryable = !err.status || err.status === 429 || err.status >= 500;
+      if (!retryable || attempt === retries) throw err;
+      await new Promise((res) => setTimeout(res, 1000 * Math.pow(2, attempt)));
+    }
+  }
+  throw lastErr;
+}
+
+async function callLlmJson(cfg, systemPrompt, userPrompt) {
+  const raw = await callLlm(cfg, systemPrompt, userPrompt);
+  try {
+    return extractJson(raw);
+  } catch {
+    // Horizon-style single JSON repair attempt
+    const repaired = await callLlm(
+      cfg,
+      "Fix the following malformed output and return ONLY a single valid JSON object. No markdown fences, no commentary.",
+      raw.slice(0, 2000),
+      1
+    );
+    return extractJson(repaired);
+  }
+}
+
 const SYSTEM_PROMPT = `You are an editor for Deepwire, an AI & agent engineering news digest.
-Given one news item (title, source, kind, metadata, and optional snippet), output ONLY a single valid JSON object with these keys:
+Given one news item (title, source, kind, metadata, optional snippet, and optional community discussion), output ONLY a single valid JSON object with these keys:
 {
   "title": "Crisp English headline, <= 120 chars, factual (translate if non-English)",
   "region": one of ${JSON.stringify(REGIONS)},
   "beat": one of ${JSON.stringify(BEATS)},
-  "summary": "1-2 concise factual English sentences strictly grounded in the provided text. Do NOT invent numbers, benchmarks, or claims not in the input.",
+  "summary": "1-2 concise factual English sentences strictly grounded in the provided text. When community discussion is provided, briefly capture what practitioners actually observed or questioned. Do NOT invent numbers, benchmarks, or claims not in the input.",
   "why": "1 concise practical takeaway for developers building AI agents or LLM apps.",
   "tags": ["2 to 4 short lowercase tags"],
   "signal": integer 1 to 10 (9-10 major frontier release/audit, 7-8 strong technical finding/tool, 5-6 solid update, 1-4 minor)
-}`;
+}
+CRITICAL: Preserve exact model names and version numbers from the input verbatim (e.g. if the input says 'Opus 5.6', write 'Opus 5.6' — NEVER downgrade or guess an older version like 'Claude 3.5 Opus').`;
 
 function normalizeStory(parsed, wireItem) {
   const beat = BEATS.includes(parsed.beat) ? parsed.beat : wireItem.kind === "paper" ? "Papers & labs" : wireItem.kind === "forum" || wireItem.kind === "reddit" ? "Dev communities" : "Frontier";
@@ -543,7 +598,7 @@ async function main() {
 
   const results = [];
   for (const [idx, item] of candidates.entries()) {
-    const snippet = opts.noFetch ? "" : await fetchSnippet(item.url);
+    const { snippet, discussion } = opts.noFetch ? { snippet: "", discussion: "" } : await fetchSnippet(item.url, item.note);
     const alsoStr = Array.isArray(item.also_on) && item.also_on.length ? `Also discussed on: ${item.also_on.join(", ")}` : "";
     const userPrompt = [
       `Title: ${item.title}`,
@@ -553,15 +608,15 @@ async function main() {
       item.score !== null && item.score !== undefined ? `Score: ${item.score}` : "",
       item.comments !== null && item.comments !== undefined ? `Comments: ${item.comments}` : "",
       alsoStr,
-      item.note ? `Note: ${item.note}` : "",
+      item.note && !/^via HN:/.test(item.note) ? `Note: ${item.note}` : "",
       snippet ? `Snippet: ${snippet}` : "",
+      discussion ? `Community discussion:\n${discussion}` : "",
     ]
       .filter(Boolean)
       .join("\n");
 
     try {
-      const raw = await callLlm(cfg, SYSTEM_PROMPT, userPrompt);
-      const parsed = extractJson(raw);
+      const parsed = await callLlmJson(cfg, SYSTEM_PROMPT, userPrompt);
       const story = normalizeStory(parsed, item);
       results.push(story);
       console.log(`  [${idx + 1}/${candidates.length}] (${story.signal}/10) ${story.beat} | ${story.title}`);

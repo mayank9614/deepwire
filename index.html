@@ -6,6 +6,14 @@
 <title>Deepwire — AI Research, Agents &amp; Community Intelligence</title>
 <meta name="description" content="A world-class AI news aggregator and research briefing tracking frontier labs, arXiv &amp; Hugging Face papers, trending GitHub repos, Hacker News, and AI subreddits.">
 <link rel="alternate" type="application/rss+xml" title="Deepwire AI Digest" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deepwire — AI Research, Agents &amp; Community Intelligence">
+<meta property="og:description" content="Autonomous twice-daily AI briefing covering frontier labs, arXiv &amp; Hugging Face papers, trending GitHub repos, Hacker News, and AI subreddits.">
+<meta property="og:url" content="https://mayank9614.github.io/deepwire/">
+<meta property="og:site_name" content="Deepwire">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Deepwire — AI Research, Agents &amp; Community Intelligence">
+<meta name="twitter:description" content="Autonomous twice-daily AI briefing covering frontier labs, arXiv &amp; Hugging Face papers, trending GitHub repos, Hacker News, and AI subreddits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
@@ -1316,6 +1324,10 @@ footer a:hover { color: var(--accent); border-color: var(--accent); }
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe = u => /^https:\/\//i.test(String(u || '')) ? String(u) : '';
+const safeRelFile = p => {
+  const s = String(p || '').replace(/^\/+/, '');
+  return /^(saved-stories|ideas)\/[a-z0-9._-]+$/i.test(s) && !s.includes('..') ? s : '';
+};
 const GH = 'https://github.com/mayank9614/deepwire/blob/main/';
 const PAGE = 7;
 
@@ -1849,7 +1861,7 @@ function storyCard(s, noSave) {
       <div>${s.signal ? sigMeter(s.signal) : (s.savedAt ? `<span class="row-meta">Saved ${esc(ago(s.savedAt))}</span>` : `<span class="row-meta">${esc(s.date || '')}</span>`)}</div>
       <div class="card-actions">
         ${previewBtn(s)}
-        ${s.file ? `<a class="btn-xs" href="${esc(GH + s.file)}" target="_blank" rel="noopener">Markdown</a>` : ''}
+        ${safeRelFile(s.file) ? `<a class="btn-xs" href="${esc(GH + safeRelFile(s.file))}" target="_blank" rel="noopener">Markdown</a>` : ''}
       </div>
     </div>
   </article>`;
@@ -1920,7 +1932,7 @@ function ideaCard(d) {
     <p class="card-summary">${esc(d.pitch)}</p>
     <dl class="idea-dl">${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
     ${d.based_on ? `<div class="card-why"><b>Based on</b>${esc(d.based_on)}</div>` : ''}
-    ${d.file ? `<div class="card-foot"><a class="btn-xs" href="${esc(GH + d.file)}" target="_blank" rel="noopener">Markdown file ↗</a></div>` : ''}
+    ${safeRelFile(d.file) ? `<div class="card-foot"><a class="btn-xs" href="${esc(GH + safeRelFile(d.file))}" target="_blank" rel="noopener">Markdown file ↗</a></div>` : ''}
   </article>`;
 }
 

@@ -23,8 +23,20 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-  const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  } catch {
+    res.writeHead(400);
+    res.end("Bad request");
+    return;
+  }
   const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
+  if (rel.split(/[\\/]/).some((seg) => seg.startsWith("."))) {
+    res.writeHead(403);
+    res.end("Forbidden");
+    return;
+  }
   const filePath = path.resolve(ROOT, rel);
   if (!filePath.startsWith(ROOT + path.sep) && filePath !== path.join(ROOT, "index.html")) {
     res.writeHead(403);

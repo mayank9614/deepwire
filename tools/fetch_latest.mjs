@@ -11,6 +11,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { canonicalUrl, dedupItems } from "./dedup.mjs";
 
 const ROOT = path.dirname(path.dirname(path.resolve(fileURLToPath(import.meta.url))));
 const UA = "deepwire-fetcher/1.0 (https://github.com/mayank9614/deepwire)";
@@ -224,6 +225,11 @@ function mergeWire(items) {
   const filePath = path.join(dir, `${day}.json`);
   const lst = fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, "utf8")) : [];
   const pos = new Map(lst.map((x, i) => [x.id, i]));
+  const canonPos = new Map();
+  lst.forEach((x, i) => {
+    const ck = canonicalUrl(x.url);
+    if (ck && !canonPos.has(ck)) canonPos.set(ck, i);
+  });
   let added = 0;
 
   for (const it of items) {
@@ -243,15 +249,19 @@ function mergeWire(items) {
       note: String(it.note || "").trim().slice(0, 220),
       seen,
     };
-    if (pos.has(x.id)) {
-      const old = lst[pos.get(x.id)];
+    const ck = canonicalUrl(url);
+    const matchIdx = pos.has(x.id) ? pos.get(x.id) : (ck && canonPos.has(ck) ? canonPos.get(ck) : -1);
+    if (matchIdx !== -1) {
+      const old = lst[matchIdx];
       for (const k of ["score", "comments"]) {
         if (x[k] !== null) old[k] = Math.max(old[k] || 0, x[k]);
       }
       if (x.note && !old.note) old.note = x.note;
       if (x.posted && !old.posted) old.posted = x.posted;
     } else {
-      pos.set(x.id, lst.length);
+      const idx = lst.length;
+      pos.set(x.id, idx);
+      if (ck) canonPos.set(ck, idx);
       lst.push(x);
       added++;
     }
@@ -590,7 +600,9 @@ async function fetchLiveWire() {
   if (!collected.length) {
     throw new Error("No live items fetched from any source.");
   }
-  mergeWire(collected);
+  const { items: deduped, removed } = dedupItems(collected);
+  if (removed > 0) console.log(`Dedup merged ${removed} duplicate headline(s) across sources`);
+  mergeWire(deduped);
 }
 
 const args = process.argv.slice(2);

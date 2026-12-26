@@ -29,6 +29,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { canonicalUrl, dedupItems, titleSimilarity } from "./dedup.mjs";
 
 const ROOT = path.dirname(path.dirname(path.resolve(fileURLToPath(import.meta.url))));
 const UA = "deepwire-summarizer/1.0 (https://github.com/mayank9614/deepwire)";
@@ -221,8 +222,128 @@ async function fetchSnippet(url) {
   }
 }
 
+// Per-kind quotas (Horizon-style balanced digest selection so one source never dominates)
+const DEFAULT_QUOTAS = { news: 3, paper: 4, blog: 3, reddit: 2, forum: 2, repo: 2 };
+const MIN_SCORE = Number(process.env.MIN_SCORE || 5.0);
+const HISTORY_DAYS = Number(process.env.HISTORY_DAYS || 3);
+
+function loadRecentFeedHistory(currentDay, maxDays = HISTORY_DAYS) {
+  const dir = path.join(ROOT, "data", "feed");
+  if (!fs.existsSync(dir)) return { ids: new Set(), canonUrls: new Set(), titles: [] };
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .map((f) => f.slice(0, 10))
+    .filter((d) => d <= currentDay)
+    .sort()
+    .reverse()
+    .slice(0, maxDays + 1); // include current day + previous N days
+
+  const ids = new Set();
+  const canonUrls = new Set();
+  const titles = [];
+  for (const d of files) {
+    try {
+      const lst = JSON.parse(fs.readFileSync(path.join(dir, `${d}.json`), "utf8"));
+      for (const x of lst) {
+        if (x?.id) ids.add(x.id);
+        const ck = canonicalUrl(x?.url);
+        if (ck) canonUrls.add(ck);
+        if (x?.title) titles.push(x.title);
+      }
+    } catch {}
+  }
+  return { ids, canonUrls, titles };
+}
+
+function isAlreadyCovered(item, history) {
+  if (history.ids.has(item.id)) return true;
+  const ck = canonicalUrl(item.url);
+  if (ck && history.canonUrls.has(ck)) return true;
+  if (item.kind !== "repo") {
+    for (const prevTitle of history.titles) {
+      if (titleSimilarity(item.title, prevTitle) >= 0.62) return true;
+    }
+  }
+  return false;
+}
+
+const RUBRIC_SYSTEM = `You are a senior AI news editor scoring candidate stories from 0 to 10.
+Rubric:
+- 9-10 Groundbreaking: major model release, critical safety audit, landmark benchmark/result, major industry shift
+- 7-8 High value: strong technical finding, novel agent/research paper, major open-source tool, deep engineering analysis
+- 5-6 Interesting: useful update, notable community debate, solid repo or regional AI development
+- 3-4 Low priority: minor tool, routine update, thin discussion, repetitive post
+- 0-2 Noise: off-topic, meme, spam, non-AI news
+
+Return ONLY a JSON object mapping each candidate index string to its numeric score (e.g. {"0":8,"1":6,"2":3}).`;
+
+async function rubricScoreCandidates(cfg, pool) {
+  if (!pool.length) return new Map();
+  const lines = pool.map((x, i) => {
+    const meta = [
+      x.source,
+      x.kind,
+      x.score != null ? `score=${x.score}` : "",
+      x.comments != null ? `cmts=${x.comments}` : "",
+      Array.isArray(x.also_on) && x.also_on.length ? `also_on=${x.also_on.join(",")}` : "",
+    ].filter(Boolean).join(", ");
+    const note = x.note ? ` — ${String(x.note).replace(/\s+/g, " ").slice(0, 120)}` : "";
+    return `[${i}] (${meta}) ${x.title}${note}`;
+  });
+  try {
+    const raw = await callLlm(cfg, RUBRIC_SYSTEM, lines.join("\n"));
+    const parsed = extractJson(raw);
+    const scores = new Map();
+    for (let i = 0; i < pool.length; i++) {
+      const v = Number(parsed[String(i)] ?? parsed[i]);
+      if (Number.isFinite(v)) scores.set(i, Math.max(0, Math.min(10, v)));
+    }
+    return scores;
+  } catch (err) {
+    console.log(`  WARN rubric pre-score failed (${err.message}); falling back to heuristic ranking`);
+    return new Map();
+  }
+}
+
+function selectBalanced(scored, limit, quotas = DEFAULT_QUOTAS) {
+  // Prefer higher LLM rubric score, then cross-source mentions, then heuristic rankItem
+  const ranked = [...scored].sort((a, b) => {
+    const sa = a._rubric ?? -1;
+    const sb = b._rubric ?? -1;
+    if (sa !== sb) return sb - sa;
+    const ma = (a.also_on?.length || 0);
+    const mb = (b.also_on?.length || 0);
+    if (ma !== mb) return mb - ma;
+    return rankItem(b) - rankItem(a);
+  });
+
+  // Pass 1: respect per-kind quotas so every beat is represented
+  const used = {};
+  const picked = [];
+  const leftovers = [];
+  for (const item of ranked) {
+    if (picked.length >= limit) break;
+    const k = item.kind || "news";
+    const cap = quotas[k] ?? 2;
+    if ((used[k] || 0) < cap) {
+      used[k] = (used[k] || 0) + 1;
+      picked.push(item);
+    } else {
+      leftovers.push(item);
+    }
+  }
+
+  // Pass 2: fill any remaining slots with highest-scoring leftovers
+  for (const item of leftovers) {
+    if (picked.length >= limit) break;
+    picked.push(item);
+  }
+  return picked;
+}
+
 function rankItem(x) {
-  const kindBoost = { news: 50, blog: 35, paper: 25, repo: 20, forum: 15 }[x.kind] || 10;
+  const kindBoost = { news: 50, blog: 35, paper: 25, repo: 20, forum: 15, reddit: 18 }[x.kind] || 10;
   const scoreBoost = Math.min(80, Math.sqrt(Math.max(0, x.score || 0)) * 3);
   const noteBoost = x.note ? 10 : 0;
   const labBoost = /OpenAI|DeepMind|Anthropic|Simon Willison|Hugging Face|METR|Fermion/i.test(x.source || "") ? 30 : 0;
@@ -306,14 +427,14 @@ Given one news item (title, source, kind, metadata, and optional snippet), outpu
 }`;
 
 function normalizeStory(parsed, wireItem) {
-  const beat = BEATS.includes(parsed.beat) ? parsed.beat : wireItem.kind === "paper" ? "Papers & labs" : wireItem.kind === "forum" ? "Dev communities" : "Frontier";
+  const beat = BEATS.includes(parsed.beat) ? parsed.beat : wireItem.kind === "paper" ? "Papers & labs" : wireItem.kind === "forum" || wireItem.kind === "reddit" ? "Dev communities" : "Frontier";
   const region = REGIONS.includes(parsed.region) ? parsed.region : /qbitai|ithome|sina|alibaba|deepseek|qwen|kimi/i.test(`${wireItem.source} ${wireItem.title}`) ? "China" : "Global";
   const sig = Math.max(1, Math.min(10, Math.round(Number(parsed.signal) || 6)));
   const tags = Array.isArray(parsed.tags)
     ? parsed.tags.map((t) => String(t).toLowerCase().trim().replace(/[^a-z0-9-]/g, "-")).filter(Boolean).slice(0, 4)
     : [];
 
-  return {
+  const story = {
     title: String(parsed.title || wireItem.title).trim().slice(0, 240),
     url: wireItem.url,
     source: wireItem.source || "",
@@ -325,6 +446,10 @@ function normalizeStory(parsed, wireItem) {
     signal: sig,
     beat,
   };
+  if (Array.isArray(wireItem.also_on) && wireItem.also_on.length) {
+    story.also_on = wireItem.also_on.slice(0, 4);
+  }
+  return story;
 }
 
 function mergeFeed(day, items, via) {
@@ -378,26 +503,48 @@ async function main() {
     throw new Error(`Wire file not found: ${wirePath}. Run node tools/fetch_latest.mjs first.`);
   }
   const wireItems = JSON.parse(fs.readFileSync(wirePath, "utf8"));
-  const feedPath = path.join(ROOT, "data", "feed", `${day}.json`);
-  const existingIds = new Set(
-    fs.existsSync(feedPath) ? JSON.parse(fs.readFileSync(feedPath, "utf8")).map((x) => x.id) : []
-  );
+  const history = opts["no-history"] ? { ids: new Set(), canonUrls: new Set(), titles: [] } : loadRecentFeedHistory(day);
 
-  const candidates = wireItems
-    .filter((x) => x?.url && !existingIds.has(x.id))
-    .sort((a, b) => rankItem(b) - rankItem(a))
-    .slice(0, limit);
+  // Step 1: Cross-source URL + fuzzy topic deduplication
+  const { items: dedupedWire, removed: dupRemoved } = dedupItems(wireItems);
+  const fresh = dedupedWire
+    .filter((x) => x?.url && !isAlreadyCovered(x, history))
+    .sort((a, b) => rankItem(b) - rankItem(a));
 
-  if (!candidates.length) {
-    console.log(`No unsummarized Wire items left for ${day}.`);
+  if (!fresh.length) {
+    console.log(`No new unsummarized Wire items left for ${day} (after dedup & ${HISTORY_DAYS}d history check).`);
     return;
   }
 
-  console.log(`Using provider=${cfg.provider} model=${cfg.model} via=${cfg.via} (${candidates.length} candidates for ${day})`);
+  // Step 2: Horizon-style rubric pre-score + threshold filter + balanced per-kind quotas
+  const poolSize = Math.min(fresh.length, Math.max(limit * 3, 24));
+  const pool = fresh.slice(0, poolSize);
+  let scoredPool = pool;
+  if (!opts.dryRun || pool.length > limit) {
+    console.log(`Pre-scoring ${pool.length} deduplicated candidates (merged ${dupRemoved} dupes, skipped ${dedupedWire.length - fresh.length} already covered)`);
+    const rubricScores = await rubricScoreCandidates(cfg, pool);
+    if (rubricScores.size > 0) {
+      scoredPool = pool
+        .map((x, i) => ({ ...x, _rubric: rubricScores.has(i) ? rubricScores.get(i) : null }))
+        .filter((x) => x._rubric === null || x._rubric >= MIN_SCORE);
+      console.log(`Rubric filter (>= ${MIN_SCORE}): ${scoredPool.length}/${pool.length} passed`);
+      if (scoredPool.length < Math.min(limit, pool.length)) {
+        // Keep highest scoring items so the digest isn't empty on quiet days
+        scoredPool = pool.map((x, i) => ({ ...x, _rubric: rubricScores.has(i) ? rubricScores.get(i) : 0 }));
+      }
+    }
+  }
+
+  const candidates = selectBalanced(scoredPool, limit);
+  const quotaSummary = {};
+  candidates.forEach((x) => { quotaSummary[x.kind] = (quotaSummary[x.kind] || 0) + 1; });
+
+  console.log(`Using provider=${cfg.provider} model=${cfg.model} via=${cfg.via} (${candidates.length} balanced candidates for ${day}: ${JSON.stringify(quotaSummary)})`);
 
   const results = [];
   for (const [idx, item] of candidates.entries()) {
     const snippet = opts.noFetch ? "" : await fetchSnippet(item.url);
+    const alsoStr = Array.isArray(item.also_on) && item.also_on.length ? `Also discussed on: ${item.also_on.join(", ")}` : "";
     const userPrompt = [
       `Title: ${item.title}`,
       `Source: ${item.source} (${item.kind})`,
@@ -405,6 +552,7 @@ async function main() {
       item.posted ? `Posted: ${item.posted}` : "",
       item.score !== null && item.score !== undefined ? `Score: ${item.score}` : "",
       item.comments !== null && item.comments !== undefined ? `Comments: ${item.comments}` : "",
+      alsoStr,
       item.note ? `Note: ${item.note}` : "",
       snippet ? `Snippet: ${snippet}` : "",
     ]

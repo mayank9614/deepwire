@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deepwire — AI Research, Agents &amp; Community Intelligence</title>
 <meta name="description" content="A world-class AI news aggregator and research briefing tracking frontier labs, arXiv &amp; Hugging Face papers, trending GitHub repos, Hacker News, and AI subreddits.">
+<link rel="alternate" type="application/rss+xml" title="Deepwire AI Digest" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
@@ -1288,7 +1289,8 @@ footer a:hover { color: var(--accent); border-color: var(--accent); }
   <div class="footer-in">
     <div>
       <strong>Deepwire</strong> · Autonomous twice-daily AI briefing (06:30 &amp; 21:00 IST) powered by GitHub Actions &amp; OpenRouter.
-      Sources: <a href="https://github.com/mayank9614/deepwire/tree/main/data/feed" target="_blank" rel="noopener">Digest JSON</a> ·
+      Sources: <a href="feed.xml" target="_blank" rel="noopener">RSS</a> ·
+      <a href="https://github.com/mayank9614/deepwire/tree/main/data/feed" target="_blank" rel="noopener">Digest JSON</a> ·
       <a href="https://github.com/mayank9614/deepwire/tree/main/data/wire" target="_blank" rel="noopener">Wire JSON</a> ·
       <a href="https://github.com/mayank9614/deepwire" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -1841,6 +1843,7 @@ function storyCard(s, noSave) {
     <h3>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</h3>
     ${s.summary ? `<p class="card-summary">${esc(s.summary)}</p>` : (s.note ? `<p class="card-summary">${renderNote(s.note)}</p>` : '')}
     ${s.why ? `<div class="card-why"><b>Why it matters</b>${esc(s.why)}</div>` : ''}
+    ${Array.isArray(s.also_on) && s.also_on.length ? `<div class="row-meta">Also on: ${s.also_on.map(a => `<span class="badge b-outline">${esc(a)}</span>`).join('')}</div>` : ''}
     ${Array.isArray(s.tags) && s.tags.length ? `<div class="card-tags">${s.tags.slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
     <div class="card-foot">
       <div>${s.signal ? sigMeter(s.signal) : (s.savedAt ? `<span class="row-meta">Saved ${esc(ago(s.savedAt))}</span>` : `<span class="row-meta">${esc(s.date || '')}</span>`)}</div>

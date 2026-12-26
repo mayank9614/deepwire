@@ -56,18 +56,21 @@ jobs:
           fi
           node tools/summarize_digest.mjs
 
+      - name: Generate RSS feed (feed.xml)
+        run: node tools/build_rss.mjs
+
       - name: Commit, push, and trigger Pages build if updated
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
+          if git diff --quiet data/ feed.xml && [ -z "$(git ls-files --others --exclude-standard data/ feed.xml)" ]; then
             echo "No new items to commit."
             exit 0
           fi
           STAMP=$(TZ=Asia/Kolkata date "+%Y-%m-%d %H:%M IST")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/ feed.xml
           git commit -m "Deepwire auto-fetch ${STAMP}"
           git push origin main
           echo "Triggering GitHub Pages rebuild..."

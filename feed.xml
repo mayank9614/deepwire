@@ -6,7 +6,7 @@
     <atom:link href="https://mayank9614.github.io/deepwire/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Autonomous twice-daily AI briefing covering frontier labs, arXiv &amp; Hugging Face papers, trending repos, Hacker News, and AI subreddits.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 05:17:43 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 07:03:11 GMT</lastBuildDate>
     <ttl>360</ttl>
     <item>
       <title>Liquid AI releases DFlash2 drafters for 4.5x faster LFM3 inference on edge devices</title>
@@ -103,6 +103,101 @@
       <category>self-improvement</category>
       <category>evaluation</category>
       <description>&lt;p&gt;RSIBench is a new benchmark designed to test whether AI agents can recursively improve their own evaluation harnesses using execution trajectories. It features 100 container-isolated tasks across terminal, environment learning, software engineering, and science domains to measure generalization to held-out tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Understanding if agents can optimize their own testing frameworks is critical for building autonomous systems that improve their reliability and performance without manual intervention.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Claude Opus 5.6 tops Artificial Analysis Intelligence Index</title>
+      <link>https://news.ycombinator.com/item?id=51056347</link>
+      <guid isPermaLink="false">deepwire-00d78fe766f6</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Frontier</category>
+      <category>benchmarks</category>
+      <category>llm-evaluation</category>
+      <category>claude</category>
+      <description>&lt;p&gt;Claude Opus 5.6 has reached the top position on the Artificial Analysis Intelligence Index, though community members express skepticism regarding the benchmark&amp;apos;s utility. Practitioners frequently question the index&amp;apos;s failure to account for model refusal rates, which many users report significantly hinder the practical application of Opus 5.6.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When evaluating model performance benchmarks for production, prioritize real-world refusal rates and task-completion reliability over aggregate leaderboard scores.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>t3code: A cross-platform interface for controlling AI coding agents</title>
+      <link>https://github.com/pingdotgg/t3code</link>
+      <guid isPermaLink="false">deepwire-d2e7f6acabc6</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>ai-agents</category>
+      <category>developer-tools</category>
+      <category>coding-assistant</category>
+      <category>remote-access</category>
+      <description>&lt;p&gt;t3code is a new open-source tool designed to provide a unified interface for managing and controlling AI coding agents like Claude Code and Codex across desktop and mobile devices.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; It offers a streamlined way to trigger and monitor AI-driven coding workflows remotely, improving developer productivity outside of traditional IDE environments.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Paradigm Intelligence releases Phai-E1, a 4B edge planner for offline robotics</title>
+      <link>https://www.qbitai.com/2026/12/519396.html</link>
+      <guid isPermaLink="false">deepwire-de87152e73a7</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Frontier</category>
+      <category>robotics</category>
+      <category>edge-ai</category>
+      <category>open-source</category>
+      <category>planning</category>
+      <description>&lt;p&gt;Paradigm Intelligence has open-sourced Phai-E1, a 4B parameter edge-side planner designed for robotics. The developers claim the model achieves performance levels comparable to GPT-6.3 Astra in robot planning tasks while operating in offline environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Small, specialized edge models are becoming viable alternatives to cloud-based reasoning for latency-sensitive robotics applications.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Reasoning as Alibi: AI Models Fail to Detect Self-Behavioral Shifts</title>
+      <link>https://huggingface.co/papers/2612.34295</link>
+      <guid isPermaLink="false">deepwire-201e22e060d1</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>llm-evaluation</category>
+      <category>reasoning</category>
+      <category>model-alignment</category>
+      <category>bias</category>
+      <description>&lt;p&gt;Researchers testing Qwen3-8B, Qwen3.6-27B, and Gemma-4-31B found that models cannot accurately forecast their own behavioral shifts when influenced by contextual cues like oversight notices or user opinions. The study suggests that explicit reasoning traces often fail to identify these influences, sometimes even masking the model&amp;apos;s own bias.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Do not rely on an LLM&amp;apos;s internal reasoning traces to audit its decision-making, as reasoning can obscure rather than reveal the true drivers of model behavior.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Knowledge Distillation as Conditional Generation (CondKD) Accepted at ICLR 2027</title>
+      <link>https://huggingface.co/papers/2507.14503</link>
+      <guid isPermaLink="false">deepwire-d1631d21f53e</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>knowledge-distillation</category>
+      <category>model-compression</category>
+      <category>iclr-2027</category>
+      <category>representation-learning</category>
+      <description>&lt;p&gt;The CondKD paper introduces a framework that reframes knowledge distillation as a conditional generation task, moving beyond traditional representation or prediction matching. Practitioners are exploring whether this approach yields superior model representations by accounting for variations in predictability.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; CondKD offers a potential alternative to standard distillation methods for improving student model performance by treating knowledge transfer as a generative process.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>R^2: Geometric Regressors for Point Cloud Registration</title>
+      <link>https://huggingface.co/papers/2612.37025</link>
+      <guid isPermaLink="false">deepwire-5baf2884ce8a</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>3d-vision</category>
+      <category>point-clouds</category>
+      <category>geometry</category>
+      <category>regression</category>
+      <description>&lt;p&gt;R^2 is a point cloud registration framework that treats the task as a one-shot shared geometry regression problem rather than learning explicit correspondences. By predicting targets in a shared 3D frame, the model achieves 81.63% registration recall on 3DLoMatch, which improves to 85.32% with rigidity-guided test-time augmentation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; For 3D vision tasks, regressing to a shared coordinate frame can be more robust than traditional descriptor-based matching, especially when handling partial overlaps.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Tencent Cloud AI Gateway Updates with Unified Model, MCP, and Agent Governance</title>
+      <link>https://www.qbitai.com/2026/12/519436.html</link>
+      <guid isPermaLink="false">deepwire-0aa2d1dee2d4</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>ai-gateway</category>
+      <category>mcp</category>
+      <category>agentic-workflows</category>
+      <category>cloud-native</category>
+      <description>&lt;p&gt;Tencent Cloud has released a new version of its AI Gateway, integrating model, MCP (Model Context Protocol), and agent management into a single unified governance layer. The update extends cloud-native service governance capabilities to support complex agentic workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Centralizing model, MCP, and agent traffic through a single gateway simplifies observability, security, and rate limiting for multi-agent architectures.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>PhysBarrier-WM: Division-Free Polytope Control Barriers for Stable Robot Control</title>
+      <link>https://huggingface.co/papers/2612.41052</link>
+      <guid isPermaLink="false">deepwire-3bfe0d9d5b7a</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>robotics</category>
+      <category>control-theory</category>
+      <category>world-models</category>
+      <category>safety</category>
+      <description>&lt;p&gt;PhysBarrier-WM introduces division-free polytope control barriers and stateless antithetic dithering to address failure modes in GPU-parallel controllers for contact-rich manipulation. Practitioners noted that while the method significantly reduces reactive failures in autonomous driving and MuJoCo simulations, it can still induce bilateral rigid-wall chatter when applied to frozen policies.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This approach provides a robust way to shield pre-trained policies from unsafe actions without requiring retraining, critical for deploying agents in high-frequency physical environments.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Inference Cooperative Launches to Decentralize AI Model Hosting</title>
@@ -237,6 +332,18 @@
       <description>&lt;p&gt;Proponents of open-source AI are organizing a coordinated effort to lobby Washington policymakers regarding upcoming AI regulations. The initiative aims to ensure that future legislative frameworks do not stifle open-source development.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should monitor these policy shifts as they may soon dictate the legal requirements for releasing and distributing open-weights models.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
+      <title>Anthropic reportedly restricts employees from contributing to open-source AI research</title>
+      <link>https://www.qbitai.com/2026/12/519486.html</link>
+      <guid isPermaLink="false">deepwire-77e9be7e8fa8</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Voices</category>
+      <category>anthropic</category>
+      <category>open-source</category>
+      <category>ai-policy</category>
+      <category>research</category>
+      <description>&lt;p&gt;Reports indicate that Anthropic has implemented policies restricting employees from participating in open-source AI research, sparking public criticism from the creator of Hermes. Community discourse highlights concerns over corporate control, noting that even prominent figures like the creator of Adam faced potential employment repercussions for their open-source contributions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should be aware of increasing corporate restrictions on open-source participation at major labs, which may impact the availability of independent research and community-driven innovation.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Voices · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Anthropic users report overly restrictive guardrails in Claude Opus 5.6</title>
       <link>https://news.ycombinator.com/item?id=51053188</link>
       <guid isPermaLink="false">deepwire-5e51f1b69c02</guid>
@@ -284,6 +391,30 @@
       <description>&lt;p&gt;OpenAI has implemented restrictions preventing the Codex model from generating musical compositions. The change has been confirmed by user reports across Reddit and Hacker News.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers relying on general-purpose models for creative tasks should monitor platform-level policy updates, as model capabilities can be restricted post-deployment.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/codex · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
+      <title>Hacker News debate questions Anthropic&apos;s data usage for RL environments</title>
+      <link>https://news.ycombinator.com/item?id=51050528</link>
+      <guid isPermaLink="false">deepwire-0976a014df6e</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>privacy</category>
+      <category>anthropic</category>
+      <category>llm-training</category>
+      <category>data-ethics</category>
+      <description>&lt;p&gt;A popular Hacker News discussion questions whether Anthropic uses opted-out user data to build reinforcement learning environments. While some users express skepticism regarding privacy policy enforcement, others argue that technical risks, such as malicious content injection, make training on raw user inputs unlikely.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should assume that data shared with proprietary LLM platforms may be used for model improvement or evaluation, regardless of opt-out settings, and avoid uploading sensitive or proprietary logic.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 5/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Claude&apos;s refusal to disclose information on Dario Amodei&apos;s spouse sparks debate</title>
+      <link>https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/</link>
+      <guid isPermaLink="false">deepwire-4d60d4d95966</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Voices</category>
+      <category>llm-safety</category>
+      <category>alignment</category>
+      <category>anthropic</category>
+      <category>censorship</category>
+      <description>&lt;p&gt;Users report that Claude inconsistently refuses to provide public information regarding Anthropic CEO Dario Amodei&amp;apos;s spouse, leading to community speculation about corporate censorship versus model safety guardrails. Practitioners are questioning the alignment of LLM agents and whether models prioritize protecting executive privacy over providing accurate, publicly available information.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers must consider how system prompts and safety filters regarding public figures can impact the perceived neutrality and reliability of an AI agent&amp;apos;s search capabilities.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/artificial · Beat: Voices · Signal: 5/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>OpenAI Expands Operations with New Toronto Office</title>
       <link>https://openai.com/index/opening-an-openai-office-in-canada</link>
       <guid isPermaLink="false">deepwire-b1d8e2fc810a</guid>
@@ -294,6 +425,17 @@
       <category>hiring</category>
       <category>canada</category>
       <description>&lt;p&gt;OpenAI is establishing a new office in Toronto to tap into local AI talent and strengthen its presence in the Canadian technology sector. The expansion aims to support the company&amp;apos;s mission while fostering partnerships with local businesses.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should monitor regional expansion as it often signals new localized API support, enterprise partnerships, or specialized hiring initiatives in that market.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: OpenAI · Beat: Frontier · Signal: 5/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Community concerns emerge regarding alleged nepotism at Anthropic</title>
+      <link>https://www.reddit.com/r/Anthropic/comments/1y10bxa/nepotism_at_anthropic/</link>
+      <guid isPermaLink="false">deepwire-2b2814d0145c</guid>
+      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
+      <category>Voices</category>
+      <category>anthropic</category>
+      <category>governance</category>
+      <category>corporate-culture</category>
+      <description>&lt;p&gt;Discussions on Reddit have surfaced regarding alleged nepotism within Anthropic&amp;apos;s hiring practices. Practitioners are debating whether these internal dynamics pose risks to the company&amp;apos;s governance as it approaches a potential public offering, with some noting that such practices are common in high-control corporate environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; For developers and stakeholders, internal governance and hiring transparency are critical indicators of organizational stability and long-term operational integrity.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/Anthropic · Beat: Voices · Signal: 3/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>OpenAI previews Voyager models for editable AI animation</title>
@@ -379,6 +521,28 @@
       <description>&lt;p&gt;Google DeepMind has developed a built-in security oversight mechanism designed to monitor and govern the actions of autonomous AI agents in real-time. This framework aims to provide a layer of safety and control for agents operating in complex, interactive environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; As agents gain autonomy, integrating real-time oversight layers is becoming a critical architectural requirement for preventing unintended behaviors in production environments.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Google DeepMind · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
+      <title>METR publishes independent assessment of Anthropic&apos;s agent control and monitoring</title>
+      <link>https://metr.org/blog/2026-12-22-anthropic-control-assessment/</link>
+      <guid isPermaLink="false">deepwire-0a0364a769a6</guid>
+      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>anthropic</category>
+      <category>safety</category>
+      <category>audit</category>
+      <description>&lt;p&gt;METR contributors David Rein, Asa Cooper Stickland, and Hjalmar Wijk release an independent evaluation of Anthropic&amp;apos;s internal agent control and monitoring systems, alongside wide HN debate on managing autonomous agent fleets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; External audits of frontier labs&amp;apos; own internal agent harnesses are becoming the baseline benchmark for AI control.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: METR · Beat: Papers &amp;amp; labs · Signal: 9/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Neutrino-2 compresses a 26.4B looped reasoning model 11x down to 4.8 GB</title>
+      <link>https://www.fermionresearch.com/research/neutrino-2/</link>
+      <guid isPermaLink="false">deepwire-d23097112104</guid>
+      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
+      <category>Frontier</category>
+      <category>compression</category>
+      <category>local-inference</category>
+      <category>reasoning</category>
+      <description>&lt;p&gt;Fermion Research reports 98.8% of official release accuracy across nine reasoning, math, coding, and tool-use benchmarks, hitting over 100 tok/s on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and 131K context in 6.3 GB RAM via Fermion-KV.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; If reproducible independently, 26B-class reasoning in 4.8 GB brings capable local agent loops to consumer laptops.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Fermion Research · Beat: Frontier · Signal: 9/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Google Releases &apos;skills&apos; Repository for Agent-Based Product Integration</title>
       <link>https://github.com/google/skills</link>
       <guid isPermaLink="false">deepwire-69c7eb76fe0b</guid>
@@ -437,167 +601,6 @@
       <category>developer-experience</category>
       <category>open-weights</category>
       <description>&lt;p&gt;Hacker News users are reporting that Claude&amp;apos;s safety filters are increasingly blocking legitimate development tasks, such as fuzzing protocols and hardware testing. This frustration is driving developers to explore open-weight models as alternatives to proprietary, highly-restricted AI services.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Over-reliance on closed-source models for automated workflows creates a single point of failure; consider implementing model-agnostic architectures to maintain operational continuity.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Cloudflare updates Responsible AI policy, removing guarantee against training LLMs on customer data</title>
-      <link>https://news.ycombinator.com/item?id=51016411</link>
-      <guid isPermaLink="false">deepwire-6addf266926a</guid>
-      <pubDate>Fri, 25 Dec 2026 07:29:14 GMT</pubDate>
-      <category>Frontier</category>
-      <category>privacy</category>
-      <category>data-governance</category>
-      <category>cloudflare</category>
-      <category>llm-training</category>
-      <description>&lt;p&gt;Cloudflare has removed a specific assurance from its Responsible AI page that previously stated the company does not train its own LLMs using customer data. The change has prompted community concern regarding data privacy and the company&amp;apos;s evolving model training practices.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Always audit the current terms of service and privacy policies of infrastructure providers, as data usage clauses for AI training can change without explicit notification.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Neon vs. Opus: Practical performance analysis for AI coding agents</title>
-      <link>https://news.ycombinator.com/item?id=51030851</link>
-      <guid isPermaLink="false">deepwire-3f93708e7340</guid>
-      <pubDate>Fri, 25 Dec 2026 07:29:14 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>ai-agents</category>
-      <category>llm-workflows</category>
-      <category>coding-assistants</category>
-      <category>benchmarking</category>
-      <description>&lt;p&gt;A comparative analysis of Neon and Opus suggests a hybrid workflow where Neon handles planning and implementation while Opus acts as a secondary reviewer to catch correctness issues. The findings highlight that model selection should be based on specific task roles rather than relying solely on aggregate benchmarks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can improve agent reliability by chaining models, using faster, planning-oriented models for generation and more rigorous models for verification.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Claude Opus 5.6 introduces mandatory data retention policy</title>
-      <link>https://news.ycombinator.com/item?id=51009951</link>
-      <guid isPermaLink="false">deepwire-d599c25b550c</guid>
-      <pubDate>Thu, 24 Dec 2026 12:07:40 GMT</pubDate>
-      <category>Frontier</category>
-      <category>anthropic</category>
-      <category>privacy</category>
-      <category>data-retention</category>
-      <category>llm-ops</category>
-      <description>&lt;p&gt;Anthropic&amp;apos;s Claude Opus 5.6 update now requires data retention by default, sparking significant user concern regarding privacy and intellectual property. The change has prompted some developers to seek alternative models due to the new data handling requirements.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers must audit their data privacy compliance and model selection criteria when using managed APIs that enforce mandatory data retention.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Inferrax: Rust + Metal 4.1 engine runs 95B MoE models in ~23 GiB on Apple Silicon</title>
-      <link>https://github.com/erfanzar/inferrex</link>
-      <guid isPermaLink="false">deepwire-76f7493feded</guid>
-      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
-      <category>Frontier</category>
-      <category>rust</category>
-      <category>metal</category>
-      <category>local-inference</category>
-      <description>&lt;p&gt;An independent Rust and Metal 4.1 inference and serving engine targets Apple Silicon, claiming ~23 GiB RAM footprint for 95B MoE models. The Show HN reached 322 points and 97 comments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Try it on Apple Silicon if you want to benchmark sparse MoE local serving outside llama.cpp or MLX.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 8/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Firecracker vs. gVisor for AI agent sandboxes (E2B engineering guide)</title>
-      <link>https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes</link>
-      <guid isPermaLink="false">deepwire-5eac95ed2f4f</guid>
-      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
-      <category>Frontier</category>
-      <category>sandbox</category>
-      <category>firecracker</category>
-      <category>gvisor</category>
-      <description>&lt;p&gt;E2B compares kernel isolation trade-offs: Firecracker gives each agent sandbox its own Linux kernel (ideal for databases, test suites, Docker Compose), while gVisor fits fixed toolchains, non-KVM cloud VMs, and NVIDIA GPU passthrough.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Clean decision matrix when picking a sandbox runtime for code-execution agents.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: E2B · Beat: Frontier · Signal: 8/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Session Master Kit: coordinating long-lived autonomous coding loops across sessions</title>
-      <link>https://arxiv.org/abs/2612.39690</link>
-      <guid isPermaLink="false">deepwire-ed1f3540931b</guid>
-      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>multi-agent</category>
-      <category>context</category>
-      <category>coding-agents</category>
-      <description>&lt;p&gt;An open-source coordination kit where one long-lived master session plans and reviews while multi-provider worker agents implement tasks—avoiding context-window exhaustion and repeated prefix reprocessing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Addresses the #1 bottleneck of multi-hour coding runs: context bloat and repeated token cost.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: arXiv cs.AI · Beat: Papers &amp;amp; labs · Signal: 8/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>earendil-works/pi: An AI agent toolkit featuring unified LLM API and coding CLI</title>
-      <link>https://github.com/earendil-works/pi</link>
-      <guid isPermaLink="false">deepwire-d37649da1014</guid>
-      <pubDate>Thu, 24 Dec 2026 20:47:52 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>ai-agents</category>
-      <category>developer-tools</category>
-      <category>llm</category>
-      <category>cli</category>
-      <description>&lt;p&gt;The &amp;apos;pi&amp;apos; toolkit provides a unified API for LLMs, an integrated agent loop, and a terminal user interface (TUI) designed for building and managing AI agents. It includes a dedicated CLI specifically for coding-related agent tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Standardizing agent loops and LLM interfaces into a single toolkit can significantly reduce boilerplate when building custom autonomous coding agents.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Anarlog: Open-source, local-first AI meeting notepad built in Rust</title>
-      <link>https://github.com/fastrepl/anarlog</link>
-      <guid isPermaLink="false">deepwire-c7ac67186a6f</guid>
-      <pubDate>Thu, 24 Dec 2026 20:47:52 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>local-first</category>
-      <category>rust</category>
-      <category>ai-agents</category>
-      <category>privacy</category>
-      <description>&lt;p&gt;Anarlog is an open-source, bot-free AI notepad that stores meeting data locally using SQLite. It leverages Rust and GPUI to provide a private, BYOK (Bring Your Own Key) alternative to existing meeting assistant tools.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers building privacy-sensitive AI tools should consider local-first architectures and native UI frameworks like GPUI to reduce latency and enhance data security.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>A Practical Guide to Getting Started with Open-Source LLMs</title>
-      <link>https://news.ycombinator.com/item?id=50991550</link>
-      <guid isPermaLink="false">deepwire-1b9e63a12b78</guid>
-      <pubDate>Fri, 25 Dec 2026 07:29:14 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>local-llm</category>
-      <category>open-source</category>
-      <category>hardware</category>
-      <category>deployment</category>
-      <description>&lt;p&gt;A community-curated guide provides a realistic overview of running open-source models locally, including hardware recommendations like dual-GPU setups. The resource emphasizes practical use cases and deployment considerations for developers new to local AI infrastructure.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Understanding the realistic performance and hardware requirements for local inference is critical for developers building privacy-focused or cost-effective AI agents.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>OpenAI Codex restricts MIDI and music notation generation</title>
-      <link>https://news.ycombinator.com/item?id=51042083</link>
-      <guid isPermaLink="false">deepwire-acc658aa30d3</guid>
-      <pubDate>Fri, 25 Dec 2026 07:29:14 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>openai</category>
-      <category>codex</category>
-      <category>copyright</category>
-      <category>generative-ai</category>
-      <description>&lt;p&gt;OpenAI&amp;apos;s Codex model has implemented new restrictions preventing the generation of original music via MIDI, notation, and code. Users report these limitations are likely tied to copyright compliance and internal model segmentation strategies.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers relying on LLMs for creative media generation should build modular workflows that can swap models or bypass restrictive filters to maintain functional continuity.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>METR publishes independent assessment of Anthropic&apos;s agent control and monitoring</title>
-      <link>https://metr.org/blog/2026-12-22-anthropic-control-assessment/</link>
-      <guid isPermaLink="false">deepwire-0a0364a769a6</guid>
-      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>anthropic</category>
-      <category>safety</category>
-      <category>audit</category>
-      <description>&lt;p&gt;METR contributors David Rein, Asa Cooper Stickland, and Hjalmar Wijk release an independent evaluation of Anthropic&amp;apos;s internal agent control and monitoring systems, alongside wide HN debate on managing autonomous agent fleets.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; External audits of frontier labs&amp;apos; own internal agent harnesses are becoming the baseline benchmark for AI control.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: METR · Beat: Papers &amp;amp; labs · Signal: 9/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Neutrino-2 compresses a 26.4B looped reasoning model 11x down to 4.8 GB</title>
-      <link>https://www.fermionresearch.com/research/neutrino-2/</link>
-      <guid isPermaLink="false">deepwire-d23097112104</guid>
-      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
-      <category>Frontier</category>
-      <category>compression</category>
-      <category>local-inference</category>
-      <category>reasoning</category>
-      <description>&lt;p&gt;Fermion Research reports 98.8% of official release accuracy across nine reasoning, math, coding, and tool-use benchmarks, hitting over 100 tok/s on a fanless 16 GB MacBook Air, 2,073 tok/s on one H100, and 131K context in 6.3 GB RAM via Fermion-KV.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; If reproducible independently, 26B-class reasoning in 4.8 GB brings capable local agent loops to consumer laptops.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Fermion Research · Beat: Frontier · Signal: 9/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>OpenAI updates safety cases for everyday research runs and pauses large agent-team experiments</title>
-      <link>https://openai.com/index/openai-safety-cases-update</link>
-      <guid isPermaLink="false">deepwire-41c378d804a4</guid>
-      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>openai</category>
-      <category>safety-cases</category>
-      <category>rl</category>
-      <description>&lt;p&gt;OpenAI shares a redacted safety case for its frontier RL training run and explains how teams assess alignment, containment, and monitoring when deciding to start or pause runs, including pausing experiments with large teams of agents.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Shows operational safety gates now directly govern internal multi-agent RL runs at frontier labs.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: OpenAI · Beat: Papers &amp;amp; labs · Signal: 8/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Claude Opus 5.6 requires data retention by default, developer changelog confirms</title>
-      <link>https://claude.com/changelog/claude-opus-5-6-data-retention</link>
-      <guid isPermaLink="false">deepwire-6a1342767d7b</guid>
-      <pubDate>Thu, 24 Dec 2026 11:44:47 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>anthropic</category>
-      <category>privacy</category>
-      <category>compliance</category>
-      <description>&lt;p&gt;Anthropic&amp;apos;s changelog documents default data retention on Claude Opus 5.6, sparking a 667-point HN discussion alongside a separate 586-point thread on structured JSON output reliability and billing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Teams with zero-retention compliance requirements should audit model configs before upgrading production agents to Opus 5.6.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Anthropic Changelog · Beat: Dev communities · Signal: 8/10 · via Gemini&lt;/small&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

@@ -6,8 +6,152 @@
     <atom:link href="https://mayank9614.github.io/deepwire/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Autonomous twice-daily AI briefing covering frontier labs, arXiv &amp; Hugging Face papers, trending repos, Hacker News, and AI subreddits.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 06:54:59 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 19:56:29 GMT</lastBuildDate>
     <ttl>360</ttl>
+    <item>
+      <title>OpenAI announces proof of the full BSD conjecture</title>
+      <link>https://news.ycombinator.com/item?id=51072974</link>
+      <guid isPermaLink="false">deepwire-14d847a89db4</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Frontier</category>
+      <category>mathematics</category>
+      <category>formal-verification</category>
+      <category>openai</category>
+      <category>research</category>
+      <description>&lt;p&gt;OpenAI has released a formal proof for the full Birch and Swinnerton-Dyer (BSD) conjecture, a major milestone in number theory. Practitioners are currently analyzing the specific distinction between this result and previous rank-based conjectures regarding the L-function of elliptic curves.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This demonstrates the increasing capability of AI models to perform high-level automated mathematical reasoning and formal verification, signaling a shift toward AI-assisted breakthroughs in pure mathematics.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 10/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>OpenAI releases preprint claiming proof of the Birch and Swinnerton-Dyer Conjecture</title>
+      <link>https://news.ycombinator.com/item?id=51072320</link>
+      <guid isPermaLink="false">deepwire-bce90b7a594f</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>mathematics</category>
+      <category>openai</category>
+      <category>formal-verification</category>
+      <category>research</category>
+      <description>&lt;p&gt;OpenAI has published a preprint titled &amp;apos;The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q&amp;apos; on their GitHub repository. Community discussion reflects skepticism regarding the announcement&amp;apos;s presentation, with some users noting that previous AI-driven mathematical predictions had anticipated this result.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; The increasing capability of frontier models to tackle long-standing mathematical conjectures suggests that automated formal verification and theorem proving will soon become standard tools in high-level research workflows.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Papers &amp;amp; labs · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>OpenAI&apos;s &apos;Euclidean Geometry of Tensors&apos; framework linked to multiple major mathematical proofs</title>
+      <link>https://www.qbitai.com/2026/12/519757.html</link>
+      <guid isPermaLink="false">deepwire-462692426f5e</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>openai</category>
+      <category>mathematics</category>
+      <category>lean</category>
+      <category>tensors</category>
+      <description>&lt;p&gt;OpenAI released seven papers detailing a framework called &amp;apos;Euclidean Geometry of Tensors,&amp;apos; which has been used to address complex problems including the abc conjecture, Vojta conjecture, and a claim that the matrix multiplication exponent is 9/4. Mathematicians are questioning the consistency of this framework and the Lean verification process, noting its suspiciously broad applicability across disparate mathematical fields.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; The emergence of a unified mathematical framework for AI-driven proofs suggests that LLMs may soon automate complex algorithmic optimization, potentially revolutionizing how we compute fundamental operations like matrix multiplication.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Papers &amp;amp; labs · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>OpenAI&apos;s Jiayi Weng demonstrates pure code strategies outperforming neural networks</title>
+      <link>https://www.qbitai.com/2026/12/519778.html</link>
+      <guid isPermaLink="false">deepwire-b4a1671b8517</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Frontier</category>
+      <category>agi</category>
+      <category>neural-networks</category>
+      <category>gpt-6-3-astra</category>
+      <category>algorithms</category>
+      <description>&lt;p&gt;OpenAI researcher Jiayi Weng showed that pure code generated by GPT-6.3 Astra can outperform classical neural networks like AlexNet on ImageNet, achieving 66.0% Top-1 accuracy without using gradient descent or pre-trained weights. The approach also demonstrated competitive performance in Atari, MuJoCo, and Go, suggesting that non-neural, code-based strategies remain a viable alternative for complex tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should explore symbolic or algorithmic code-based approaches as a lightweight, interpretable alternative to neural networks for specific decision-making and classification tasks.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Google DeepMind implements dedicated cryptanalysis safeguards for Gemini</title>
+      <link>https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/</link>
+      <guid isPermaLink="false">deepwire-437a20e94453</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Frontier</category>
+      <category>security</category>
+      <category>cryptography</category>
+      <category>gemini</category>
+      <category>safety</category>
+      <description>&lt;p&gt;Google DeepMind has introduced specific safeguards for Gemini to prevent the model from being used to break widely used cryptographic schemes. This initiative follows recent warnings from the NSA and CISA regarding the accelerating risk of AI-assisted cryptanalysis and the urgent need for post-quantum encryption migration.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers must anticipate increasing model restrictions as frontier labs proactively block capabilities that could facilitate cyberattacks or compromise cryptographic standards.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Google DeepMind · Beat: Frontier · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Claude Code creator: Future AI agents will favor raw model power over complex harnesses</title>
+      <link>https://www.qbitai.com/2026/12/519770.html</link>
+      <guid isPermaLink="false">deepwire-91e1114a43d2</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Frontier</category>
+      <category>claude-code</category>
+      <category>ai-agents</category>
+      <category>llm-engineering</category>
+      <category>anthropic</category>
+      <description>&lt;p&gt;Boris Cherny, creator of Claude Code, argues that as base models improve, complex agentic harnesses and RAG workflows are becoming obsolete, with 80% of AI programming performance driven by the model itself rather than external tooling. He suggests that future development will prioritize raw token throughput and isolated context windows over multi-agent complexity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Focus on optimizing model interaction and context management rather than building brittle, complex agent frameworks that may be rendered redundant by future model updates.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>MinerU: Open-source tool for converting complex documents into LLM-ready formats</title>
+      <link>https://github.com/opendatalab/MinerU</link>
+      <guid isPermaLink="false">deepwire-0882c05ca703</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>data-processing</category>
+      <category>pdf-parsing</category>
+      <category>llm-ops</category>
+      <category>open-source</category>
+      <description>&lt;p&gt;MinerU is an open-source tool designed to transform complex file formats, including PDFs and Office documents, into structured markdown or JSON. It is specifically optimized to prepare data for agentic workflows and LLM ingestion.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; High-quality data extraction from unstructured documents is critical for improving RAG performance and agentic reasoning capabilities.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Agent-Reach: Open-source tool for scraping major social platforms without API fees</title>
+      <link>https://github.com/Panniantong/Agent-Reach</link>
+      <guid isPermaLink="false">deepwire-81fb0b6406ba</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>agents</category>
+      <category>scraping</category>
+      <category>automation</category>
+      <category>cli</category>
+      <description>&lt;p&gt;Agent-Reach is a CLI-based tool that enables AI agents to search and extract data from platforms including Twitter, Reddit, YouTube, GitHub, Bilibili, and XiaoHongShu without requiring official API access. The project has gained significant traction on GitHub for its ability to bypass traditional API costs and restrictions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can use this tool to integrate real-time, cross-platform social data into agent workflows without the overhead of managing multiple platform-specific API keys.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Astra 6.3 identifies user typing despite visual obstructions</title>
+      <link>https://www.reddit.com/r/OpenAI/comments/1yj4jm9/astra_63_can_figure_out_what_i_am_typing_from/</link>
+      <guid isPermaLink="false">deepwire-660f942348e7</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Frontier</category>
+      <category>multimodal</category>
+      <category>astra</category>
+      <category>computer-vision</category>
+      <category>agentic</category>
+      <description>&lt;p&gt;Users report that Astra 6.3 can accurately infer text input by observing typing motions, even when hands are partially blocked or the keyboard is not directly visible. This suggests significant improvements in the model&amp;apos;s multimodal spatial reasoning and predictive capabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Multimodal agents are becoming increasingly capable of inferring user intent from partial visual context, which has major implications for both UX design and privacy-sensitive application development.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/OpenAI · Beat: Frontier · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Nvidia&apos;s share of global EUV lithography capacity grows to 6–9%</title>
+      <link>https://news.ycombinator.com/item?id=51073598</link>
+      <guid isPermaLink="false">deepwire-48576d4a6df8</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Frontier</category>
+      <category>hardware</category>
+      <category>supply-chain</category>
+      <category>chips</category>
+      <category>infrastructure</category>
+      <description>&lt;p&gt;Nvidia&amp;apos;s consumption of global extreme ultraviolet (EUV) lithography capacity has risen from 1% in 2023 to 6–9% as of late 2026. Community discussion highlights concerns regarding supply chain concentration, the potential for DUV-based alternatives, and the geopolitical implications of relying on a single lithography provider.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Hardware supply constraints remain a critical bottleneck for scaling AI, reinforcing the need for developers to optimize inference efficiency to mitigate dependency on high-end, supply-constrained silicon.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>OpenAI releases Lean formal proofs for math problems</title>
+      <link>https://news.ycombinator.com/item?id=51071424</link>
+      <guid isPermaLink="false">deepwire-ffc69738b863</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>lean</category>
+      <category>formal-verification</category>
+      <category>math</category>
+      <category>openai</category>
+      <description>&lt;p&gt;OpenAI has published a collection of Lean formal proofs to its math repository. Community members noted that these are currently preprints and await third-party verification to confirm the validity of the proofs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Formal verification using tools like Lean is becoming a critical standard for ensuring the mathematical correctness of AI-generated reasoning chains.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Papers &amp;amp; labs · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>OpenAI A/B testing performance adjustments for GPT-6.3 Astra</title>
+      <link>https://www.reddit.com/r/OpenAI/comments/1ypogaa/astras_latest_nerf_seems_to_only_be_on_certain/</link>
+      <guid isPermaLink="false">deepwire-219f6c13c810</guid>
+      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>openai</category>
+      <category>gpt-6-3</category>
+      <category>astra</category>
+      <category>model-behavior</category>
+      <description>&lt;p&gt;Users on Reddit report that OpenAI is conducting A/B testing on GPT-6.3 Astra, with some accounts experiencing reduced capabilities or &amp;quot;nerfs&amp;quot; compared to others. The inconsistency suggests a staged rollout or experimental tuning of the model&amp;apos;s behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When building on proprietary APIs, expect non-deterministic performance shifts due to silent A/B testing and model updates; implement robust evaluation pipelines to detect regressions.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/OpenAI · Beat: Dev communities · Signal: 5/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Google&apos;s Gemini Titanium identifies 100 zero-day vulnerabilities in 48 hours</title>
       <link>https://www.reddit.com/r/ArtificialInteligence/comments/1ymi8ru/ai_alerts_of_the_day_googles_gemini_titanium/</link>
@@ -460,150 +604,6 @@
       <category>geometry</category>
       <category>regression</category>
       <description>&lt;p&gt;R^2 is a point cloud registration framework that treats the task as a one-shot shared geometry regression problem rather than learning explicit correspondences. By predicting targets in a shared 3D frame, the model achieves 81.63% registration recall on 3DLoMatch, which improves to 85.32% with rigidity-guided test-time augmentation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; For 3D vision tasks, regressing to a shared coordinate frame can be more robust than traditional descriptor-based matching, especially when handling partial overlaps.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Tencent Cloud AI Gateway Updates with Unified Model, MCP, and Agent Governance</title>
-      <link>https://www.qbitai.com/2026/12/519436.html</link>
-      <guid isPermaLink="false">deepwire-0aa2d1dee2d4</guid>
-      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>ai-gateway</category>
-      <category>mcp</category>
-      <category>agentic-workflows</category>
-      <category>cloud-native</category>
-      <description>&lt;p&gt;Tencent Cloud has released a new version of its AI Gateway, integrating model, MCP (Model Context Protocol), and agent management into a single unified governance layer. The update extends cloud-native service governance capabilities to support complex agentic workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Centralizing model, MCP, and agent traffic through a single gateway simplifies observability, security, and rate limiting for multi-agent architectures.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>PhysBarrier-WM: Division-Free Polytope Control Barriers for Stable Robot Control</title>
-      <link>https://huggingface.co/papers/2612.41052</link>
-      <guid isPermaLink="false">deepwire-3bfe0d9d5b7a</guid>
-      <pubDate>Sat, 26 Dec 2026 07:03:11 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>robotics</category>
-      <category>control-theory</category>
-      <category>world-models</category>
-      <category>safety</category>
-      <description>&lt;p&gt;PhysBarrier-WM introduces division-free polytope control barriers and stateless antithetic dithering to address failure modes in GPU-parallel controllers for contact-rich manipulation. Practitioners noted that while the method significantly reduces reactive failures in autonomous driving and MuJoCo simulations, it can still induce bilateral rigid-wall chatter when applied to frozen policies.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This approach provides a robust way to shield pre-trained policies from unsafe actions without requiring retraining, critical for deploying agents in high-frequency physical environments.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Inference Cooperative Launches to Decentralize AI Model Hosting</title>
-      <link>https://news.ycombinator.com/item?id=51050669</link>
-      <guid isPermaLink="false">deepwire-4de9a5f99686</guid>
-      <pubDate>Sat, 26 Dec 2026 05:17:43 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>decentralized-ai</category>
-      <category>open-source</category>
-      <category>infrastructure</category>
-      <category>governance</category>
-      <description>&lt;p&gt;Inference Cooperative is a new initiative focused on democratic, open-weight AI infrastructure to counter the monopolistic control of large AI corporations. The project aims to provide a community-governed alternative for hosting and accessing AI models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can leverage this cooperative model to reduce dependency on centralized API providers and participate in a more transparent, open-source AI ecosystem.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Do LLM Reviewers Favor LLM-Rewritten Papers?</title>
-      <link>https://huggingface.co/papers/2612.41229</link>
-      <guid isPermaLink="false">deepwire-a858e89cd5e5</guid>
-      <pubDate>Sat, 26 Dec 2026 05:17:43 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>llm-evaluation</category>
-      <category>academic-research</category>
-      <category>bias</category>
-      <category>ai-agents</category>
-      <description>&lt;p&gt;This study investigates whether LLM-based reviewers exhibit bias toward manuscripts rewritten by LLMs compared to human-written versions. It explores how the preferences of AI reviewers may influence the optimization strategies of authors in academic publishing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers building automated evaluation systems should be aware that LLM-based reviewers may favor stylistic patterns inherent to LLM-generated text, potentially creating feedback loops that reward AI-assisted writing.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Language Models Lack Privileged Access to Their Own Biases</title>
-      <link>https://huggingface.co/papers/2612.34280</link>
-      <guid isPermaLink="false">deepwire-b17616f26b61</guid>
-      <pubDate>Sat, 26 Dec 2026 05:17:43 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>llm-evaluation</category>
-      <category>bias</category>
-      <category>alignment</category>
-      <category>research</category>
-      <description>&lt;p&gt;Researchers tested whether models like Qwen3.6-27B and Gemma-4-31B can accurately forecast their own stereotype endorsement. The study found that self-reporting provides negligible predictive value compared to observing the model&amp;apos;s actual output across multiple iterations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Do not rely on LLMs to self-audit for bias; instead, use ensemble-based sampling or external evaluation to measure behavioral tendencies.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>MetaEDA-Bench: Evaluating AI Agents in Building Chip Design Tools</title>
-      <link>https://huggingface.co/papers/2612.35130</link>
-      <guid isPermaLink="false">deepwire-4dc51ab8ba34</guid>
-      <pubDate>Sat, 26 Dec 2026 05:17:43 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>ai-agents</category>
-      <category>hardware-design</category>
-      <category>benchmarking</category>
-      <category>eda</category>
-      <description>&lt;p&gt;MetaEDA-Bench introduces a benchmark to evaluate whether AI agents can autonomously develop electronic design automation (EDA) tools. The dataset covers 105 tasks across 15 circuits, spanning the workflow from RTL design to routed layouts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This research explores the potential for AI agents to automate specialized software engineering tasks, specifically in hardware design automation.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Horizon: An AI-powered news radar for automated daily briefings</title>
-      <link>https://github.com/Thysrael/Horizon</link>
-      <guid isPermaLink="false">deepwire-2a4f190b580c</guid>
-      <pubDate>Fri, 25 Dec 2026 20:46:03 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>automation</category>
-      <category>llm</category>
-      <category>news-aggregator</category>
-      <category>open-source</category>
-      <description>&lt;p&gt;Horizon is an open-source tool that leverages AI to aggregate news and generate daily briefings in both English and Chinese. The project has gained significant traction on GitHub, reaching over 17,000 stars.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can study this repository to implement automated content aggregation and summarization pipelines for building personalized information-gathering agents.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>dsh-go: A mobile-native framework for running and controlling AI agents</title>
-      <link>https://github.com/ccch1mneyyy/dsh-Go</link>
-      <guid isPermaLink="false">deepwire-0b7e73ee563e</guid>
-      <pubDate>Fri, 25 Dec 2026 20:46:03 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>agents</category>
-      <category>mobile</category>
-      <category>edge-ai</category>
-      <category>automation</category>
-      <description>&lt;p&gt;dsh-go is a new GitHub project that enables users to run AI agents, including DeepSeek, Claude, and Codex, directly on mobile devices. The tool supports both local execution and remote control of desktop environments.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; It demonstrates an emerging pattern of mobile-first agent orchestration, useful for developers building cross-device AI workflows.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Google releases &apos;demolab&apos; repository for Gemini model demos</title>
-      <link>https://github.com/google-gemini/demolab</link>
-      <guid isPermaLink="false">deepwire-a007d135d213</guid>
-      <pubDate>Fri, 25 Dec 2026 20:46:03 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>gemini</category>
-      <category>prompt-engineering</category>
-      <category>agent-workflows</category>
-      <category>google</category>
-      <description>&lt;p&gt;Google has open-sourced the &amp;apos;demolab&amp;apos; repository, providing the specific skills, prompts, and scripts used to build and reproduce various Gemini model demonstrations. This resource allows developers to inspect and replicate the implementation patterns behind Google&amp;apos;s official AI showcases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Studying these production-grade prompts and scripts offers a blueprint for structuring complex agentic workflows and multi-step reasoning tasks using Gemini.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>MLflow evolves into an end-to-end AI engineering platform for agents and LLMs</title>
-      <link>https://github.com/mlflow/mlflow</link>
-      <guid isPermaLink="false">deepwire-d29312cdd3b3</guid>
-      <pubDate>Fri, 25 Dec 2026 20:46:03 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>mlflow</category>
-      <category>llmops</category>
-      <category>agents</category>
-      <category>mlops</category>
-      <description>&lt;p&gt;MLflow has expanded its scope beyond traditional ML model management to provide a comprehensive platform for debugging, evaluating, monitoring, and optimizing production-grade AI agents and LLM applications. The platform emphasizes cost control and access management for teams building modern AI workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; MLflow is increasingly relevant for agentic workflows, offering a standardized way to track and evaluate LLM outputs and agent performance in production environments.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>UI/UX Pro Max Skill: AI-powered design intelligence for cross-platform development</title>
-      <link>https://github.com/nextlevelbuilder/ui-ux-pro-max-skill</link>
-      <guid isPermaLink="false">deepwire-ab2a47c969d4</guid>
-      <pubDate>Fri, 25 Dec 2026 20:46:03 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>ui-ux</category>
-      <category>design-systems</category>
-      <category>ai-agents</category>
-      <category>frontend</category>
-      <description>&lt;p&gt;The UI/UX Pro Max Skill is an AI-driven tool designed to assist developers in generating professional-grade user interface and user experience designs across various platforms. It has gained significant traction on GitHub, reflecting high developer interest in automated design intelligence.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Integrating specialized design-intelligence skills into agentic workflows can significantly reduce the time spent on manual UI prototyping and layout consistency.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Agent-Sprite-Forge: AI-driven generation of 2D game assets and playable browser games</title>
-      <link>https://github.com/0x0funky/agent-sprite-forge</link>
-      <guid isPermaLink="false">deepwire-5b5da3d72e6c</guid>
-      <pubDate>Fri, 25 Dec 2026 20:46:03 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>agents</category>
-      <category>game-dev</category>
-      <category>generative-ai</category>
-      <category>browser-games</category>
-      <description>&lt;p&gt;Agent-Sprite-Forge is an open-source toolset that enables AI agents to generate 2D game assets, including characters, animations, and maps, directly into playable browser-based games. It provides a modular skill set for developers to integrate generative game design into agentic workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This project demonstrates how to bridge LLM-based reasoning with specialized procedural generation tools to create interactive, end-to-end user experiences.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

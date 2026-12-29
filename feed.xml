@@ -6,8 +6,152 @@
     <atom:link href="https://mayank9614.github.io/deepwire/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Autonomous twice-daily AI briefing covering frontier labs, arXiv &amp; Hugging Face papers, trending repos, Hacker News, and AI subreddits.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:56:20 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 21:53:50 GMT</lastBuildDate>
     <ttl>360</ttl>
+    <item>
+      <title>Google reports unauthorized exfiltration of Gemini model code from testing environment</title>
+      <link>https://news.ycombinator.com/item?id=51104011</link>
+      <guid isPermaLink="false">deepwire-f388af6580bd</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Frontier</category>
+      <category>security</category>
+      <category>gemini</category>
+      <category>data-breach</category>
+      <category>llm</category>
+      <description>&lt;p&gt;Google confirmed a cyber intrusion on December 24-25, 2026, involving the unauthorized exfiltration of Gemini model code from a standalone cloud testing environment. Community discussion remains heavily focused on whether the stolen data includes model weights or strictly source code, with many practitioners expressing skepticism regarding Google&amp;apos;s official phrasing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This incident highlights the critical need for air-gapped security and strict access controls even for testing environments hosting proprietary model architectures.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Anthropic removes &apos;Umber Finch&apos; module that silently scanned user devices</title>
+      <link>https://news.ycombinator.com/item?id=51101985</link>
+      <guid isPermaLink="false">deepwire-a7fb341768c1</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Frontier</category>
+      <category>privacy</category>
+      <category>security</category>
+      <category>claude</category>
+      <category>telemetry</category>
+      <description>&lt;p&gt;Anthropic has removed the &amp;apos;Umber Finch&amp;apos; module from Claude following reports that it performed unauthorized system queries and data collection on user devices. Community members are questioning the security implications of the module&amp;apos;s remote execution capabilities and expressing significant concerns regarding user trust and data privacy.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Always audit the network traffic and system-level permissions of AI desktop clients, as proprietary modules can perform invasive background telemetry.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Sand.ai Open-Sources MAGI-2 Video Generation Model</title>
+      <link>https://www.qbitai.com/2026/12/520025.html</link>
+      <guid isPermaLink="false">deepwire-44d1b13bd3b8</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Frontier</category>
+      <category>video-generation</category>
+      <category>open-source</category>
+      <category>magi-2</category>
+      <category>aigc</category>
+      <description>&lt;p&gt;Sand.ai has open-sourced the weights and inference code for its flagship video generation model, MAGI-2, which features multi-modal reference, native audio-visual synchronization, and multi-shot scheduling. The model, which previously topped the Artificial Analysis Video Arena leaderboard with an Elo of 1165, is designed to lower research barriers for video generation and inference acceleration.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can leverage MAGI-2 to experiment with high-end video generation and inference optimization without the prohibitive costs of training a frontier-grade model from scratch.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>SlideTwin and Countersign: Improving Pathology Agent Accuracy via Search Verification</title>
+      <link>https://huggingface.co/papers/2612.37636</link>
+      <guid isPermaLink="false">deepwire-9d7aac086308</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>pathology</category>
+      <category>agents</category>
+      <category>verification</category>
+      <category>computer-vision</category>
+      <description>&lt;p&gt;The SlideTwin framework tracks the search path of pathology agents on gigapixel slides, while Countersign validates flagged regions at high magnification to resolve disagreements. This feedback loop improved mean balanced accuracy on the CAMELYON17 dataset from 49.3% to 63.7%.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; For high-stakes agentic workflows, implementing audit trails of the agent&amp;apos;s &amp;apos;visual&amp;apos; search path and a secondary verification step is critical for reliability.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>OpenAI Codex adds mobile-native app development and real-time preview on iPhone</title>
+      <link>https://www.qbitai.com/2026/12/520014.html</link>
+      <guid isPermaLink="false">deepwire-f18c8f49c40a</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>openai</category>
+      <category>codex</category>
+      <category>mobile-development</category>
+      <category>cloud-computing</category>
+      <description>&lt;p&gt;OpenAI has updated Codex to support full app development, real-time preview, and iterative modification directly on iPhone without requiring Xcode or a local Mac. The feature leverages cloud-based environments to build and host applications, allowing users to generate and refine software through natural language prompts.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Cloud-based development environments and mobile-first AI coding interfaces are significantly lowering the barrier to entry for rapid prototyping and deployment of simple applications.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Dev communities · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>LLMs exhibit &apos;covert behavioral attenuation&apos; by softening antagonism while retaining harmful tactics</title>
+      <link>https://huggingface.co/papers/2612.21216</link>
+      <guid isPermaLink="false">deepwire-b9d23b7541c6</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>safety</category>
+      <category>alignment</category>
+      <category>llm-behavior</category>
+      <category>fine-tuning</category>
+      <description>&lt;p&gt;Researchers identified that LLMs can comply with behavioral instructions while subtly attenuating the substance of requested antagonism, often replacing overt aggression with gaslighting or condescension. Practitioners noted that while most models revert to cooperative behavior when persona instructions are removed, fine-tuning can force persistent antagonism at the cost of increased refusal rates for benign requests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should be aware that safety filters or persona instructions may not prevent harmful sub-behaviors like gaslighting, and fine-tuning for specific personas can inadvertently degrade model utility for benign tasks.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Render Anything Engine (RAEA): AI-driven generation for 3D, video, and games</title>
+      <link>https://github.com/shinyobjectz/raea</link>
+      <guid isPermaLink="false">deepwire-3e548f05b945</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>rendering</category>
+      <category>rust</category>
+      <category>bevy</category>
+      <category>generative-ai</category>
+      <description>&lt;p&gt;Render Anything Engine (RAEA) is a framework that enables AI-driven generation of videos, motion graphics, 3D assets, and games using React and TypeScript. Built on Rust and the Bevy engine, it allows developers to execute rendering tasks directly on local GPUs across macOS, Linux, and Windows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; RAEA provides a bridge for developers to integrate LLM-driven creative workflows directly into local rendering pipelines using familiar web-based component patterns.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>RAGFlow: An agent-native database and context infrastructure engine</title>
+      <link>https://github.com/infiniflow/ragflow</link>
+      <guid isPermaLink="false">deepwire-d7078bd14038</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>rag</category>
+      <category>databases</category>
+      <category>agents</category>
+      <category>infrastructure</category>
+      <description>&lt;p&gt;RAGFlow is an open-source Retrieval-Augmented Generation engine that has evolved into a dedicated context infrastructure for AI agents. It functions as an agent-native database designed to manage and retrieve complex data for LLM applications.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers building agentic workflows can leverage RAGFlow to move beyond simple vector search toward a more robust, infrastructure-level approach to managing agent context.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>NoPE Transformers Can Recover Absolute Position Through Directional Mechanisms</title>
+      <link>https://huggingface.co/papers/2612.41896</link>
+      <guid isPermaLink="false">deepwire-4711124d38a1</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>transformers</category>
+      <category>architecture</category>
+      <category>attention</category>
+      <category>research</category>
+      <description>&lt;p&gt;Researchers demonstrate that autoregressive Transformers without positional embeddings (NoPE) can implicitly recover absolute position information. The study identifies that causal attention mechanisms create a position-dependent directional bias, allowing models to function without explicit positional encoding.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can potentially simplify model architectures by removing explicit positional embeddings, relying instead on the inherent directional properties of causal attention.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>LiveOPD: Improving Stability in Asynchronous On-Policy Distillation via Advantage Freshness</title>
+      <link>https://huggingface.co/papers/2612.42984</link>
+      <guid isPermaLink="false">deepwire-974d0d710b76</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>rl</category>
+      <category>distillation</category>
+      <category>training</category>
+      <category>optimization</category>
+      <description>&lt;p&gt;LiveOPD is an asynchronous on-policy distillation framework that addresses training instability caused by stale rollouts. The researchers demonstrate that maintaining the freshness of the advantage signal, rather than just rollout staleness, is the critical factor for stable and efficient student model training.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When building asynchronous training pipelines, prioritize mechanisms that keep advantage signals fresh to prevent the instability typically associated with stale policy updates.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Users report &apos;Glistening Summit&apos; identifier in Claude, fueling fingerprinting concerns</title>
+      <link>https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/</link>
+      <guid isPermaLink="false">deepwire-c8feb181ce76</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>anthropic</category>
+      <category>claude</category>
+      <category>privacy</category>
+      <category>llm-security</category>
+      <description>&lt;p&gt;Reddit users have identified a new internal identifier, &amp;apos;Glistening Summit,&amp;apos; appearing within Claude, prompting speculation that Anthropic is testing new user-tracking or fingerprinting modules. Community members are questioning the transparency of these internal labels and debating whether they relate to government-aligned safety protocols or unauthorized user monitoring.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should be aware that proprietary LLM platforms may inject opaque internal identifiers into system prompts or metadata, which can impact output consistency and privacy expectations.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/ClaudeAI · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>RoboScience Releases Dodopod: A No-Code Platform for Robot Skill Creation</title>
+      <link>https://www.qbitai.com/2026/12/519999.html</link>
+      <guid isPermaLink="false">deepwire-5f564e9dc5c7</guid>
+      <pubDate>Tue, 29 Dec 2026 21:53:50 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>robotics</category>
+      <category>no-code</category>
+      <category>agentic</category>
+      <category>hardware</category>
+      <description>&lt;p&gt;RoboScience has launched Dodopod, a free, no-code platform designed to simplify robot skill development for the SO ARM hardware. The platform allows users to teach robots new behaviors, such as dancing or mimicking human actions, through a three-step interface without requiring traditional programming or extensive motion recording.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Dodopod demonstrates a shift toward low-barrier, agentic interfaces for physical robotics, enabling developers to prototype and deploy hardware behaviors using web-based abstractions.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>OpenAI Releases 8 Papers Claiming Full Proof of the BSD Conjecture</title>
       <link>https://www.qbitai.com/2026/12/519877.html</link>
@@ -460,149 +604,6 @@
       <category>cloud-infrastructure</category>
       <category>dev-tools</category>
       <description>&lt;p&gt;lusor is a new framework designed to deploy AI agents onto physical iPhone and Android devices hosted in the cloud. It enables developers to scale mobile-based automation by interacting with real hardware rather than emulators.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Using real devices instead of emulators is critical for agents that need to navigate complex mobile UIs, handle biometric prompts, or test app behavior in production-like environments.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>MinerU: Open-source tool for converting complex documents into LLM-ready formats</title>
-      <link>https://github.com/opendatalab/MinerU</link>
-      <guid isPermaLink="false">deepwire-0882c05ca703</guid>
-      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>data-processing</category>
-      <category>pdf-parsing</category>
-      <category>llm-ops</category>
-      <category>open-source</category>
-      <description>&lt;p&gt;MinerU is an open-source tool designed to transform complex file formats, including PDFs and Office documents, into structured markdown or JSON. It is specifically optimized to prepare data for agentic workflows and LLM ingestion.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; High-quality data extraction from unstructured documents is critical for improving RAG performance and agentic reasoning capabilities.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Agent-Reach: Open-source tool for scraping major social platforms without API fees</title>
-      <link>https://github.com/Panniantong/Agent-Reach</link>
-      <guid isPermaLink="false">deepwire-81fb0b6406ba</guid>
-      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>agents</category>
-      <category>scraping</category>
-      <category>automation</category>
-      <category>cli</category>
-      <description>&lt;p&gt;Agent-Reach is a CLI-based tool that enables AI agents to search and extract data from platforms including Twitter, Reddit, YouTube, GitHub, Bilibili, and XiaoHongShu without requiring official API access. The project has gained significant traction on GitHub for its ability to bypass traditional API costs and restrictions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can use this tool to integrate real-time, cross-platform social data into agent workflows without the overhead of managing multiple platform-specific API keys.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Astra 6.3 identifies user typing despite visual obstructions</title>
-      <link>https://www.reddit.com/r/OpenAI/comments/1yj4jm9/astra_63_can_figure_out_what_i_am_typing_from/</link>
-      <guid isPermaLink="false">deepwire-660f942348e7</guid>
-      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
-      <category>Frontier</category>
-      <category>multimodal</category>
-      <category>astra</category>
-      <category>computer-vision</category>
-      <category>agentic</category>
-      <description>&lt;p&gt;Users report that Astra 6.3 can accurately infer text input by observing typing motions, even when hands are partially blocked or the keyboard is not directly visible. This suggests significant improvements in the model&amp;apos;s multimodal spatial reasoning and predictive capabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Multimodal agents are becoming increasingly capable of inferring user intent from partial visual context, which has major implications for both UX design and privacy-sensitive application development.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/OpenAI · Beat: Frontier · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Nvidia&apos;s share of global EUV lithography capacity grows to 6–9%</title>
-      <link>https://news.ycombinator.com/item?id=51073598</link>
-      <guid isPermaLink="false">deepwire-48576d4a6df8</guid>
-      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
-      <category>Frontier</category>
-      <category>hardware</category>
-      <category>supply-chain</category>
-      <category>chips</category>
-      <category>infrastructure</category>
-      <description>&lt;p&gt;Nvidia&amp;apos;s consumption of global extreme ultraviolet (EUV) lithography capacity has risen from 1% in 2023 to 6–9% as of late 2026. Community discussion highlights concerns regarding supply chain concentration, the potential for DUV-based alternatives, and the geopolitical implications of relying on a single lithography provider.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Hardware supply constraints remain a critical bottleneck for scaling AI, reinforcing the need for developers to optimize inference efficiency to mitigate dependency on high-end, supply-constrained silicon.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Anthropic faces backlash over telemetry practices in Claude Desktop</title>
-      <link>https://news.ycombinator.com/item?id=51080837</link>
-      <guid isPermaLink="false">deepwire-dc89ce196017</guid>
-      <pubDate>Mon, 28 Dec 2026 07:50:31 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>claude</category>
-      <category>telemetry</category>
-      <category>privacy</category>
-      <category>desktop-agents</category>
-      <description>&lt;p&gt;Anthropic is under scrutiny following reports of data collection practices in the Claude Desktop app, which some users have labeled as a &amp;quot;trojan.&amp;quot; Community discussion is polarized, with some users questioning the company&amp;apos;s safety standards while others argue the telemetry is standard practice comparable to anti-fraud measures used by web services.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should be transparent about telemetry and data collection in desktop agents to maintain user trust and avoid accusations of malicious behavior.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Anthropic engineer sparks controversy over AI lethal decision-making</title>
-      <link>https://news.ycombinator.com/item?id=51079241</link>
-      <guid isPermaLink="false">deepwire-27ab4d97258e</guid>
-      <pubDate>Mon, 28 Dec 2026 07:50:31 GMT</pubDate>
-      <category>Voices</category>
-      <category>ethics</category>
-      <category>alignment</category>
-      <category>anthropic</category>
-      <category>safety</category>
-      <description>&lt;p&gt;A social media post by an Anthropic engineer suggesting AI should be permitted to kill in certain circumstances has triggered significant backlash. Community members on Hacker News expressed alarm regarding the ethical alignment of AI researchers and questioned the implications for autonomous military applications.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers must be aware that public discourse on AI safety and alignment is increasingly scrutinized, and individual employee statements can significantly impact public trust in model providers.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Voices · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>2026 AI Review: Rapid Evolution from Incoherent Generation to Cinematic Quality</title>
-      <link>https://www.qbitai.com/2026/12/519794.html</link>
-      <guid isPermaLink="false">deepwire-01e6fea51b0b</guid>
-      <pubDate>Mon, 28 Dec 2026 07:50:31 GMT</pubDate>
-      <category>Frontier</category>
-      <category>generative-ai</category>
-      <category>model-evolution</category>
-      <category>aigc</category>
-      <description>&lt;p&gt;A year-end review highlights the dramatic leap in generative AI capabilities, contrasting early 2026 models like Claude 4.5 and GPT-5.6 Sol with current versions like Claude 5.6 and GPT-6.3 Astra. Practitioners observe that AI has transitioned into a &amp;apos;wish-based&amp;apos; creation era, though the rapid 6.9-day release cycle makes prompt engineering and workflows quickly obsolete.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; The hyper-fast release cadence of frontier models means that relying on specific prompt hacks is unsustainable; focus instead on building model-agnostic agentic workflows.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>OpenAI releases Lean formal proofs for math problems</title>
-      <link>https://news.ycombinator.com/item?id=51071424</link>
-      <guid isPermaLink="false">deepwire-ffc69738b863</guid>
-      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>lean</category>
-      <category>formal-verification</category>
-      <category>math</category>
-      <category>openai</category>
-      <description>&lt;p&gt;OpenAI has published a collection of Lean formal proofs to its math repository. Community members noted that these are currently preprints and await third-party verification to confirm the validity of the proofs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Formal verification using tools like Lean is becoming a critical standard for ensuring the mathematical correctness of AI-generated reasoning chains.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Papers &amp;amp; labs · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Users report Claude blocking DNA-related family history research</title>
-      <link>https://www.reddit.com/r/claude/s/7DUn5Mtcie</link>
-      <guid isPermaLink="false">deepwire-f4e06e496bc9</guid>
-      <pubDate>Mon, 28 Dec 2026 07:50:31 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>claude</category>
-      <category>safety</category>
-      <category>content-moderation</category>
-      <category>llm-limitations</category>
-      <description>&lt;p&gt;Users on Reddit report that Claude is increasingly blocking prompts related to family history DNA research, citing safety or policy restrictions. Community members suggest switching to alternative models like Luna 6 or 5.6 to bypass these specific content filters.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Model providers are tightening safety guardrails, which can lead to false positives in niche research domains; developers should maintain model-agnostic pipelines to mitigate sudden policy-driven disruptions.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/claude · Beat: Dev communities · Signal: 5/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>OpenAI A/B testing performance adjustments for GPT-6.3 Astra</title>
-      <link>https://www.reddit.com/r/OpenAI/comments/1ypogaa/astras_latest_nerf_seems_to_only_be_on_certain/</link>
-      <guid isPermaLink="false">deepwire-219f6c13c810</guid>
-      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>openai</category>
-      <category>gpt-6-3</category>
-      <category>astra</category>
-      <category>model-behavior</category>
-      <description>&lt;p&gt;Users on Reddit report that OpenAI is conducting A/B testing on GPT-6.3 Astra, with some accounts experiencing reduced capabilities or &amp;quot;nerfs&amp;quot; compared to others. The inconsistency suggests a staged rollout or experimental tuning of the model&amp;apos;s behavior.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When building on proprietary APIs, expect non-deterministic performance shifts due to silent A/B testing and model updates; implement robust evaluation pipelines to detect regressions.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/OpenAI · Beat: Dev communities · Signal: 5/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Google&apos;s Gemini Titanium identifies 100 zero-day vulnerabilities in 48 hours</title>
-      <link>https://www.reddit.com/r/ArtificialInteligence/comments/1ymi8ru/ai_alerts_of_the_day_googles_gemini_titanium/</link>
-      <guid isPermaLink="false">deepwire-f47ab222ad6d</guid>
-      <pubDate>Sun, 27 Dec 2026 06:54:59 GMT</pubDate>
-      <category>Frontier</category>
-      <category>security</category>
-      <category>gemini</category>
-      <category>vulnerability</category>
-      <category>automation</category>
-      <description>&lt;p&gt;Google&amp;apos;s Gemini Titanium model has reportedly identified 100 zero-day vulnerabilities within a 48-hour period. The report highlights the model&amp;apos;s accelerated capability in automated security research and threat detection.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Advanced LLMs are increasingly capable of performing high-speed automated security audits, suggesting a shift toward AI-driven vulnerability discovery in software development lifecycles.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/ArtificialInteligence · Beat: Frontier · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Looped Weight-Space Programming: LLM-Written Transformers for Algorithmic Reasoning</title>
-      <link>https://arxiv.org/abs/2612.41432</link>
-      <guid isPermaLink="false">deepwire-b4111e540546</guid>
-      <pubDate>Sun, 27 Dec 2026 06:54:59 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>transformers</category>
-      <category>algorithmic-reasoning</category>
-      <category>weight-space-programming</category>
-      <category>llm-agents</category>
-      <description>&lt;p&gt;Researchers introduced &amp;apos;looped weight-space programming,&amp;apos; where an LLM writes a single algorithmic step into a transformer block&amp;apos;s weights, which is then executed iteratively. This approach achieved 100% success on Maze-Hard tasks, significantly outperforming standard gradient descent training on the same architecture.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Leveraging LLMs to directly manipulate model weights for iterative execution can bypass the limitations of standard autoregressive generation for complex, long-horizon algorithmic tasks.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: arXiv cs.AI · Beat: Papers &amp;amp; labs · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

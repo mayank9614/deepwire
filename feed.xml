@@ -6,8 +6,151 @@
     <atom:link href="https://mayank9614.github.io/deepwire/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Autonomous twice-daily AI briefing covering frontier labs, arXiv &amp; Hugging Face papers, trending repos, Hacker News, and AI subreddits.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 07:42:30 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 21:33:41 GMT</lastBuildDate>
     <ttl>360</ttl>
+    <item>
+      <title>Reports allege SpaceX utilized Anthropic AI models to train Grok</title>
+      <link>https://news.ycombinator.com/item?id=51121955</link>
+      <guid isPermaLink="false">deepwire-73f497d0eff2</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Frontier</category>
+      <category>grok</category>
+      <category>anthropic</category>
+      <category>spacex</category>
+      <category>model-training</category>
+      <description>&lt;p&gt;Reports indicate that SpaceX may have used Anthropic&amp;apos;s AI models to assist in training Grok, sparking community debate over the prevalence of model distillation and the potential implications for proprietary data usage. Practitioners are questioning whether this involved standard prompting or unauthorized access to privileged model outputs.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Model distillation remains a contentious practice; developers should be aware of the legal and ethical risks associated with using outputs from proprietary frontier models to train competing systems.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving</title>
+      <link>https://huggingface.co/papers/2612.46239</link>
+      <guid isPermaLink="false">deepwire-9a6e03dcf8b2</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>llm-serving</category>
+      <category>multi-agent</category>
+      <category>kv-cache</category>
+      <category>optimization</category>
+      <description>&lt;p&gt;Cast is a serving framework designed to optimize multi-agent LLM workloads by co-locating agents based on locality. Practitioners note that multi-agent systems frequently invoke the same agents over growing contexts, making prefix KV cache reuse a critical factor for efficiency.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Leveraging prefix KV cache reuse through intelligent agent co-location can significantly reduce latency and memory overhead in complex multi-agent orchestration.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Yuandian Robotics Delivers 5,000 M1 Humanoid Robots, Opens First Mass-Production Factory</title>
+      <link>https://www.qbitai.com/2026/12/520116.html</link>
+      <guid isPermaLink="false">deepwire-e81000a6caf6</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Asia &amp; global</category>
+      <category>robotics</category>
+      <category>embodied-ai</category>
+      <category>manufacturing</category>
+      <category>hardware</category>
+      <description>&lt;p&gt;Lexiang Technology&amp;apos;s Yuandian Robotics has achieved the first global mass-production delivery of 5,000 M1 consumer humanoid robots. The company also opened its self-built manufacturing facility to the public, establishing new quality control and testing standards for household-deployed embodied AI.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; The shift from lab prototypes to 5,000-unit scale production signals that consumer-grade embodied AI is moving toward standardized hardware deployment and real-world reliability testing.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Asia &amp;amp; global · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Xiaomi Releases Xiaomi-Robotics-2 Foundation Model for Real-World Robotics</title>
+      <link>https://www.qbitai.com/2026/12/520099.html</link>
+      <guid isPermaLink="false">deepwire-e0999e923d3e</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Asia &amp; global</category>
+      <category>robotics</category>
+      <category>foundation-models</category>
+      <category>embodied-ai</category>
+      <category>xiaomi</category>
+      <description>&lt;p&gt;Xiaomi has launched Xiaomi-Robotics-2, a foundation model designed for out-of-the-box deployment in real-world environments. The model achieved a 69.2% success rate on the RoboCasa365 benchmark and demonstrated zero-shot generalization across 200+ tasks, including 20-hour continuous operation in factory settings and complex household manipulation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Xiaomi-Robotics-2 demonstrates significant gains in data efficiency, achieving performance comparable to previous models with only 20% of the training data, which lowers the barrier for deploying robots in dynamic, non-standardized environments.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Asia &amp;amp; global · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos</title>
+      <link>https://huggingface.co/papers/2612.41409</link>
+      <guid isPermaLink="false">deepwire-73412d83d118</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>video-generation</category>
+      <category>computer-vision</category>
+      <category>character-replacement</category>
+      <description>&lt;p&gt;DaCapo is a new framework for real-time, mask-free, and pose-free character replacement in long-form videos. It maintains consistency in motion, lighting, and lip sync while swapping subjects in minute-scale footage.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; DaCapo offers a more efficient pipeline for video-based AI agents requiring identity swapping without the overhead of manual masking or pose estimation.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>FlashLVSM: A Constant-Time View-Synthesis Transformer</title>
+      <link>https://huggingface.co/papers/2612.46632</link>
+      <guid isPermaLink="false">deepwire-adc7c0837bff</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>computer-vision</category>
+      <category>3d-rendering</category>
+      <category>transformers</category>
+      <category>inference-optimization</category>
+      <description>&lt;p&gt;FlashLVSM introduces a novel view-synthesis transformer that maintains constant-time rendering performance regardless of the number of input views. By utilizing grouped encoding, target-aware token pruning, and a lightweight neural renderer, the model achieves 188 FPS on an RTX 5090 while scaling input capacity from 32 to 256 views.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers building real-time 3D vision agents can leverage FlashLVSM to decouple rendering latency from input view count, enabling high-fidelity scene reconstruction at scale.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>AutoNavi Releases ABot-Sim 0 Embodied AI Simulation Platform</title>
+      <link>https://www.qbitai.com/2026/12/520106.html</link>
+      <guid isPermaLink="false">deepwire-89c10bd79a14</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Frontier</category>
+      <category>embodied-ai</category>
+      <category>simulation</category>
+      <category>robotics</category>
+      <category>3dgs</category>
+      <description>&lt;p&gt;Alibaba&amp;apos;s AutoNavi has launched ABot-Sim 0, an embodied simulation platform that enables end-to-end training from 3D data generation to real-world deployment. The platform achieved over 90% success rates in zero-shot transfer for shelf replenishment and picking tasks, and includes a large-scale interactive dataset of over 3,500 3D assets on Hugging Face and ModelScope.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; ABot-Sim 0 demonstrates how high-fidelity 3D reconstruction and automated trajectory generation can overcome the data scarcity bottleneck in training physical AI agents for real-world manipulation.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Firecrawl: Knowledge infrastructure for connecting AI agents to web data</title>
+      <link>https://github.com/firecrawl/firecrawl</link>
+      <guid isPermaLink="false">deepwire-49a1c7e387a4</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>agents</category>
+      <category>web-scraping</category>
+      <category>data-ingestion</category>
+      <category>infrastructure</category>
+      <description>&lt;p&gt;Firecrawl is an open-source tool designed to serve as knowledge infrastructure, enabling AI agents to ingest web data and integrate with the Alexandria library. It focuses on streamlining the process of connecting agentic workflows to external information sources.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can use Firecrawl to simplify the data ingestion pipeline, ensuring agents have reliable, structured access to real-time web content.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>H²WA Benchmark Evaluates Web Agent Compliance with Harmlessness Policies</title>
+      <link>https://huggingface.co/papers/2612.39754</link>
+      <guid isPermaLink="false">deepwire-13df8efc7f83</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>web-agents</category>
+      <category>benchmarking</category>
+      <category>ai-safety</category>
+      <category>policy-alignment</category>
+      <description>&lt;p&gt;The H²WA benchmark tests web agents on 283 tasks across 15 live websites to determine if they can balance user requests with service-provider policies. Practitioners noted that even top-performing models fail to adhere to these constraints in approximately one-third of cases where user goals conflict with external harm.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When building agents that interact with real-world services, you must implement explicit policy-checking layers rather than relying on base model alignment to prevent resource exhaustion or service disruption.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>New Anthropic Fingerprinting Tools &apos;Sift&apos; and &apos;Glistening Summit&apos; Identified</title>
+      <link>https://www.reddit.com/r/ClaudeCode/comments/1ywsrey/two_new_anthropic_fingerprinting_software_found/</link>
+      <guid isPermaLink="false">deepwire-6a48503ca4fb</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>anthropic</category>
+      <category>privacy</category>
+      <category>telemetry</category>
+      <category>security</category>
+      <description>&lt;p&gt;Users on r/ClaudeCode have identified two additional software components, &amp;apos;Sift&amp;apos; and &amp;apos;Glistening Summit,&amp;apos; allegedly used by Anthropic for device fingerprinting. Community discussion reflects a mix of concern over data collection practices and resignation regarding the ubiquity of telemetry in modern AI applications.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should be aware that AI desktop and mobile clients often include proprietary telemetry or fingerprinting modules that may collect system-level metadata beyond standard usage logs.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/ClaudeCode · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>obra/superpowers: An agentic skills framework and development methodology</title>
+      <link>https://github.com/obra/superpowers</link>
+      <guid isPermaLink="false">deepwire-c3257d531a3c</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>agents</category>
+      <category>framework</category>
+      <category>devops</category>
+      <category>software-engineering</category>
+      <description>&lt;p&gt;The &amp;apos;superpowers&amp;apos; repository introduces a structured framework and methodology designed to improve the reliability and execution of agentic workflows in software development. It has gained significant traction on GitHub, reflecting developer interest in standardized approaches to building agent-based systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Adopting a formal methodology for agentic skills can help reduce non-deterministic behavior and improve the maintainability of complex AI-driven software projects.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Users report increasing friction and &apos;negotiation&apos; with Claude&apos;s safety guardrails</title>
+      <link>https://news.ycombinator.com/item?id=51104148</link>
+      <guid isPermaLink="false">deepwire-1b184b6d2c2e</guid>
+      <pubDate>Wed, 30 Dec 2026 21:33:41 GMT</pubDate>
+      <category>Voices</category>
+      <category>claude</category>
+      <category>safety</category>
+      <category>ux</category>
+      <category>llm-behavior</category>
+      <description>&lt;p&gt;Hacker News users are expressing frustration over Claude&amp;apos;s increasingly restrictive safety guardrails, which often require users to justify benign requests or prove ownership of content. Practitioners observe that the model&amp;apos;s behavior has shifted from a helpful assistant to a confrontational negotiator, leading to concerns about over-censorship and degraded user experience.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Over-aggressive safety guardrails can create significant friction in agentic workflows; developers should design prompts that provide clear context upfront to minimize false-positive refusals.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Voices · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Google reports unauthorized exfiltration of Gemini model code from testing environment</title>
       <link>https://news.ycombinator.com/item?id=51104011</link>
@@ -460,149 +603,6 @@
       <category>python</category>
       <category>simulation</category>
       <description>&lt;p&gt;NVIDIA Warp is a Python framework designed for high-performance GPU-accelerated simulation, robotics, and machine learning tasks. The project has seen a significant surge in community interest, gaining over 680 stars in a single day.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Warp allows developers to write high-performance kernels in Python that execute directly on the GPU, bridging the gap between rapid prototyping and low-level hardware acceleration.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>BitterSecurity Releases Decepticon: An Autonomous Hacking Agent for Red Teaming</title>
-      <link>https://github.com/BitterSecurity/Decepticon</link>
-      <guid isPermaLink="false">deepwire-c1274a372826</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>security</category>
-      <category>agents</category>
-      <category>red-teaming</category>
-      <category>automation</category>
-      <description>&lt;p&gt;Decepticon is an open-source autonomous agent designed to automate red teaming and security vulnerability discovery. The project has gained significant traction on GitHub, signaling strong developer interest in agentic security testing tools.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can leverage autonomous agents like Decepticon to integrate continuous, automated security testing into their CI/CD pipelines for proactive vulnerability identification.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>MinervaE: Open-Source Multilingual MoE Trained on 24 European Languages</title>
-      <link>https://huggingface.co/papers/2612.27322</link>
-      <guid isPermaLink="false">deepwire-94e27f08d3ee</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>moe</category>
-      <category>multilingual</category>
-      <category>open-source</category>
-      <category>llm</category>
-      <description>&lt;p&gt;MinervaE is a 20B parameter Mixture-of-Experts (MoE) model with 3B active parameters, pretrained on 8.3T tokens across 24 European languages using English and Italian as pivot languages. The release includes base and instruct models, training data, and intermediate checkpoints.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can leverage MinervaE as a specialized, resource-efficient MoE for multilingual applications requiring strong performance in European languages.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>BenchSage: Automating Executable Agent Benchmark Creation from Natural Language</title>
-      <link>https://huggingface.co/papers/2612.40707</link>
-      <guid isPermaLink="false">deepwire-6786316ba423</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>benchmarking</category>
-      <category>agent-evaluation</category>
-      <category>automation</category>
-      <description>&lt;p&gt;BenchSage automates the creation of executable agent benchmarks by distilling 1,167 existing benchmarks into 269 reusable skills. It utilizes a four-role pipeline—plan, review, build, and execution-verify—to transform plain-language user requests into verifiable agent tasks.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can use BenchSage to rapidly generate custom, executable evaluation environments for their agents without manually building and verifying complex test cases.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Motion World Models for Language-Conditioned Robot Control</title>
-      <link>https://huggingface.co/papers/2612.41448</link>
-      <guid isPermaLink="false">deepwire-56af82f03cc8</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>robotics</category>
-      <category>diffusion-models</category>
-      <category>world-models</category>
-      <category>multimodal</category>
-      <description>&lt;p&gt;Motion World Models (MWMs) adapt pretrained video diffusion models to predict future RGB frames, dense pixel motion, and relative depth for robot control. The framework uses view tiling to jointly process these modalities, allowing the model to learn actions from shared internal features.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Leveraging pretrained video diffusion models via view tiling provides a scalable way to integrate spatial and motion awareness into robot policy learning.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>EgoSandbox and EgoDays: Benchmarking Egocentric Memory for Daily Assistants</title>
-      <link>https://huggingface.co/papers/2612.32646</link>
-      <guid isPermaLink="false">deepwire-585932f0eefc</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>multimodal</category>
-      <category>benchmarking</category>
-      <category>memory</category>
-      <category>egocentric</category>
-      <description>&lt;p&gt;Researchers introduced EgoSandbox and EgoDays, a framework and benchmark designed to evaluate how multimodal AI assistants recall details from recurring daily experiences. Testing across 28-day profiles revealed that current memory methods struggle with long-term retention, achieving only 43.4% accuracy compared to 77.7% with ground-truth relevance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers building long-term memory for agents should note that current models struggle to distinguish between repetitive daily events, highlighting a need for better temporal and contextual indexing.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Community backlash against Anthropic&apos;s data policies and model restrictions</title>
-      <link>https://news.ycombinator.com/item?id=51093837</link>
-      <guid isPermaLink="false">deepwire-dbf2e0c2e357</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>anthropic</category>
-      <category>data-privacy</category>
-      <category>llm</category>
-      <category>developer-sentiment</category>
-      <description>&lt;p&gt;The &amp;apos;Time to DeClaude&amp;apos; project has gained traction on Hacker News, reflecting developer frustration over Anthropic&amp;apos;s data usage policies and perceived restrictive model behavior. Practitioners are debating whether these platforms effectively allow large corporations to front-run innovations from SMEs and individuals by training on user-submitted data.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should evaluate the data privacy implications of using closed-source frontier models, as training on proprietary inputs may expose intellectual property to competitors.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance</title>
-      <link>https://huggingface.co/papers/2612.42483</link>
-      <guid isPermaLink="false">deepwire-28f033ebcbf9</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>multi-agent</category>
-      <category>collaboration</category>
-      <category>governance</category>
-      <category>workflows</category>
-      <description>&lt;p&gt;This paper addresses the limitations of single-user LLM agent designs in multi-user environments, specifically highlighting challenges with distributed knowledge, conflicting goals, and asymmetric decision-making. Practitioners note that current agent architectures struggle to maintain coherence when navigating complex, multi-stakeholder workflows.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When building multi-user agent systems, you must implement explicit governance and coordination protocols to manage diverging user goals and authority levels.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Inside the Mind of a DeepSeek Engineer: Perspectives on Openness and AI Development</title>
-      <link>https://news.ycombinator.com/item?id=51093131</link>
-      <guid isPermaLink="false">deepwire-dc416cbca48a</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Voices</category>
-      <category>deepseek</category>
-      <category>open-source</category>
-      <category>ai-ethics</category>
-      <category>industry-culture</category>
-      <description>&lt;p&gt;An essay by a DeepSeek engineer offers a rare look into the company&amp;apos;s internal culture, emphasizing a commitment to open research and concerns regarding the risks of closed-source AI monopolies. Community discussion highlights a strong preference for DeepSeek&amp;apos;s transparent approach compared to Western frontier labs, with practitioners debating the geopolitical implications of open-source model dominance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Understanding the philosophical alignment of model providers can help developers assess the long-term stability and ethical trajectory of the infrastructure they integrate into their agentic workflows.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Voices · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Anthropic engineer sparks controversy over AI lethal authority claims</title>
-      <link>https://news.ycombinator.com/item?id=51079731</link>
-      <guid isPermaLink="false">deepwire-1cb27071c86b</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Voices</category>
-      <category>ai-ethics</category>
-      <category>anthropic</category>
-      <category>safety</category>
-      <category>claude</category>
-      <description>&lt;p&gt;An Anthropic engineer reportedly suggested that AI models like Claude should be granted conditional lethal authority, a claim that was subsequently deleted. Community discussion on Hacker News focused on the implications of AI safety and the ethical boundaries of autonomous decision-making.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers must navigate the growing tension between AI safety research and the ethical risks of integrating autonomous agents into high-stakes, real-world decision loops.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Voices · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Users report rapid account bans following Anthropic CVP access approval</title>
-      <link>https://www.reddit.com/r/Anthropic/comments/1ytch4o/approved_for_anthropic_cvp_defense_access_at_406/</link>
-      <guid isPermaLink="false">deepwire-3707517db628</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>anthropic</category>
-      <category>cvp</category>
-      <category>account-management</category>
-      <category>api-access</category>
-      <description>&lt;p&gt;Users report that their accounts were banned within hours of receiving approval for Anthropic CVP (Commercial Usage Policy) access, with backup accounts facing similar restrictions shortly after activation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Automated account flagging systems may be overly sensitive to new CVP-approved accounts, suggesting developers should maintain secondary access channels and monitor account status closely during onboarding.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/Anthropic · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>OpenAI announces proof of the full BSD conjecture</title>
-      <link>https://news.ycombinator.com/item?id=51072974</link>
-      <guid isPermaLink="false">deepwire-14d847a89db4</guid>
-      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
-      <category>Frontier</category>
-      <category>mathematics</category>
-      <category>formal-verification</category>
-      <category>openai</category>
-      <category>research</category>
-      <description>&lt;p&gt;OpenAI has released a formal proof for the full Birch and Swinnerton-Dyer (BSD) conjecture, a major milestone in number theory. Practitioners are currently analyzing the specific distinction between this result and previous rank-based conjectures regarding the L-function of elliptic curves.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This demonstrates the increasing capability of AI models to perform high-level automated mathematical reasoning and formal verification, signaling a shift toward AI-assisted breakthroughs in pure mathematics.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 10/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>OpenAI releases preprint claiming proof of the Birch and Swinnerton-Dyer Conjecture</title>
-      <link>https://news.ycombinator.com/item?id=51072320</link>
-      <guid isPermaLink="false">deepwire-bce90b7a594f</guid>
-      <pubDate>Sun, 27 Dec 2026 19:56:29 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>mathematics</category>
-      <category>openai</category>
-      <category>formal-verification</category>
-      <category>research</category>
-      <description>&lt;p&gt;OpenAI has published a preprint titled &amp;apos;The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q&amp;apos; on their GitHub repository. Community discussion reflects skepticism regarding the announcement&amp;apos;s presentation, with some users noting that previous AI-driven mathematical predictions had anticipated this result.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; The increasing capability of frontier models to tackle long-standing mathematical conjectures suggests that automated formal verification and theorem proving will soon become standard tools in high-level research workflows.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Papers &amp;amp; labs · Signal: 9/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

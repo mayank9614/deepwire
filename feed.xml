@@ -6,8 +6,44 @@
     <atom:link href="https://mayank9614.github.io/deepwire/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Autonomous twice-daily AI briefing covering frontier labs, arXiv &amp; Hugging Face papers, trending repos, Hacker News, and AI subreddits.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 21:33:41 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:45:51 GMT</lastBuildDate>
     <ttl>360</ttl>
+    <item>
+      <title>VisionCoder: Reconstructing 3D Objects as Executable Code to Improve Physical Reasoning</title>
+      <link>https://huggingface.co/papers/2612.48731</link>
+      <guid isPermaLink="false">deepwire-be36f1d606ea</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>mllm</category>
+      <category>3d-reconstruction</category>
+      <category>physics-simulation</category>
+      <category>robotics</category>
+      <description>&lt;p&gt;VisionCoder introduces a paradigm where MLLMs reconstruct 3D objects from video into executable simulation programs, allowing physics engines to verify physical feasibility and dynamics. The model demonstrates zero-shot transfer capabilities, reducing Chamfer distance by 37% on 3DHarnessBench.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Leveraging physics engines to verify model-generated code provides a scalable way to ground MLLMs in physical reality without requiring extensive manual labeling.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>RoboSense Launches SC1 Spatial Camera for AI Data Acquisition</title>
+      <link>https://www.qbitai.com/2026/12/520243.html</link>
+      <guid isPermaLink="false">deepwire-b1a67b1e451c</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Asia &amp; global</category>
+      <category>robotics</category>
+      <category>spatial-computing</category>
+      <category>data-acquisition</category>
+      <category>hardware</category>
+      <description>&lt;p&gt;RoboSense has introduced the SC1 spatial camera, a compact, low-power device capable of outputting pixel-aligned color and depth images at 30fps with 5mm accuracy. Silicon Valley AI and robotics firms are adopting the hardware to address the critical shortage of high-quality 3D training data for embodied AI models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; High-fidelity 3D spatial data is becoming the primary bottleneck for robotics; integrating hardware that provides synchronized depth and visual data simplifies the pipeline for training embodied agents.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Asia &amp;amp; global · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>WoRV-0: A 9B VLM for Native Robot Control with Memory and Reasoning</title>
+      <link>https://arxiv.org/abs/2612.47164</link>
+      <guid isPermaLink="false">deepwire-b929bff05632</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>robotics</category>
+      <category>vlm</category>
+      <category>embodied-ai</category>
+      <category>simulation</category>
+      <description>&lt;p&gt;WoRV-0 is a compact 9B vision-language model trained in simulation to perform robot control tasks requiring memory and reasoning. The authors note a significant performance gap between proprietary models like GPT-6 Astra and current open-weight robot control VLMs on the RoboMME benchmark.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; For developers building embodied agents, WoRV-0 demonstrates a path toward specialized, compact models that can handle long-horizon reasoning tasks without relying on massive frontier models.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: arXiv cs.AI · Beat: Papers &amp;amp; labs · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Reports allege SpaceX utilized Anthropic AI models to train Grok</title>
       <link>https://news.ycombinator.com/item?id=51121955</link>
@@ -92,6 +128,78 @@
       <description>&lt;p&gt;Alibaba&amp;apos;s AutoNavi has launched ABot-Sim 0, an embodied simulation platform that enables end-to-end training from 3D data generation to real-world deployment. The platform achieved over 90% success rates in zero-shot transfer for shelf replenishment and picking tasks, and includes a large-scale interactive dataset of over 3,500 3D assets on Hugging Face and ModelScope.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; ABot-Sim 0 demonstrates how high-fidelity 3D reconstruction and automated trajectory generation can overcome the data scarcity bottleneck in training physical AI agents for real-world manipulation.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
+      <title>SketchInbetween: A Generative Framework for Line-Art Inbetweening</title>
+      <link>https://huggingface.co/papers/2612.47616</link>
+      <guid isPermaLink="false">deepwire-a510ba1c014a</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>generative-art</category>
+      <category>animation</category>
+      <category>computer-vision</category>
+      <category>trajectory-prediction</category>
+      <description>&lt;p&gt;SketchInbetween is a generative framework designed to automate line-art inbetweening by using a video synthesis objective to predict sparse point trajectories. The method addresses the challenge of maintaining clean line structures and reliable endpoint correspondence between keyframes in hand-drawn animation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This approach demonstrates how video synthesis objectives can be repurposed for structural consistency in vector-like or sparse line-art tasks, useful for automated animation pipelines.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Beating Neural Nets with Code: Exploring Heuristic Learning</title>
+      <link>https://news.ycombinator.com/item?id=51115249</link>
+      <guid isPermaLink="false">deepwire-54e3befe7670</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>heuristic-learning</category>
+      <category>neural-networks</category>
+      <category>explainability</category>
+      <category>architecture</category>
+      <description>&lt;p&gt;This discussion explores the efficacy of Heuristic Learning (HL) as an alternative to neural networks, highlighting how code-based approaches can offer better inspectability and performance in specific tasks. Practitioners noted significant performance gains in models like Astra 6.3 and debated the fundamental distinction between traditional code-based heuristics and neural architectures.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Consider incorporating heuristic-based pre- or post-processing layers to improve the explainability and reliability of your AI agent&amp;apos;s outputs.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>StreamingR2V Enables Long-Form Interactive Reference-to-Video Generation</title>
+      <link>https://huggingface.co/papers/2612.46912</link>
+      <guid isPermaLink="false">deepwire-fa6653494452</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>video-generation</category>
+      <category>autoregressive</category>
+      <category>multimodal</category>
+      <category>streaming</category>
+      <description>&lt;p&gt;StreamingR2V introduces an autoregressive framework for video generation that allows for the dynamic insertion or removal of reference subjects during the rendering process. This approach enables the creation of long, continuous videos where subjects enter and exit the scene smoothly without requiring cuts or a fixed initial reference set.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can leverage this method to build more interactive video generation agents that respond to real-time user inputs or changing scene requirements during long-form content creation.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation</title>
+      <link>https://huggingface.co/papers/2612.48799</link>
+      <guid isPermaLink="false">deepwire-052d8e1f7c3f</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>video-generation</category>
+      <category>multimodal</category>
+      <category>memory-agent</category>
+      <category>long-horizon</category>
+      <description>&lt;p&gt;CineLong introduces a framework for multi-shot audio-visual generation that utilizes short-term memory for motion continuity and a memory agent to retrieve keyframes and audio for long-range consistency. The authors also released the CineLong-709K training dataset and CineLong-Bench for evaluating character, background, and audio preservation.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can leverage the CineLong memory agent architecture to improve temporal and character consistency in multi-shot video generation workflows.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Users report reliability and alignment concerns with Opus 5.6</title>
+      <link>https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/</link>
+      <guid isPermaLink="false">deepwire-afd8de07820b</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>llm-reliability</category>
+      <category>anthropic</category>
+      <category>opus-5-6</category>
+      <category>model-evaluation</category>
+      <description>&lt;p&gt;Developers are reporting unexpected behavior and alignment issues with Opus 5.6, leading some to restrict its use to read-only tasks or migrate to alternative providers. Community members are debating whether these issues stem from model instability or shifting internal alignment priorities at Anthropic.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When relying on frontier models for agentic workflows, implement strict output validation and consider multi-model redundancy to mitigate sudden performance regressions.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/claude · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>SkyCUA: A Dual-Speed Framework for Real-Time Computer-Use Agents</title>
+      <link>https://huggingface.co/papers/2612.48821</link>
+      <guid isPermaLink="false">deepwire-8a831681c6d8</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Papers &amp; labs</category>
+      <category>agents</category>
+      <category>latency</category>
+      <category>computer-use</category>
+      <category>vlm</category>
+      <description>&lt;p&gt;SkyCUA introduces a dual-speed architecture for computer-use agents to eliminate the latency caused by generating reasoning traces before every action. The approach aims to enable real-time interaction by decoupling complex reasoning from immediate execution.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers can reduce agent latency by implementing dual-speed architectures that separate high-level planning from low-latency action execution.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Firecrawl: Knowledge infrastructure for connecting AI agents to web data</title>
       <link>https://github.com/firecrawl/firecrawl</link>
       <guid isPermaLink="false">deepwire-49a1c7e387a4</guid>
@@ -140,6 +248,29 @@
       <description>&lt;p&gt;The &amp;apos;superpowers&amp;apos; repository introduces a structured framework and methodology designed to improve the reliability and execution of agentic workflows in software development. It has gained significant traction on GitHub, reflecting developer interest in standardized approaches to building agent-based systems.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Adopting a formal methodology for agentic skills can help reduce non-deterministic behavior and improve the maintainability of complex AI-driven software projects.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
+      <title>Anthropic replaces Umber Finch with new internal system Glistening Summit</title>
+      <link>https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/</link>
+      <guid isPermaLink="false">deepwire-16475392b2f2</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>anthropic</category>
+      <category>privacy</category>
+      <category>agent-ops</category>
+      <description>&lt;p&gt;Anthropic has replaced the controversial internal system Umber Finch with a new component identified as Glistening Summit. Community members are expressing significant skepticism and frustration regarding the transparency of these internal updates.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; When building on closed-source platforms, be aware that internal telemetry or &amp;apos;agent swarm&amp;apos; monitoring systems can change without notice, potentially impacting privacy or system behavior.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: r/Anthropic · Beat: Dev communities · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Veyun Chuangda Adds Day 0 Local Deployment Support for Sand.ai&apos;s MAGI-2 Video Model</title>
+      <link>https://www.qbitai.com/2026/12/520260.html</link>
+      <guid isPermaLink="false">deepwire-fd33010ca2e1</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Asia &amp; global</category>
+      <category>video-generation</category>
+      <category>local-deployment</category>
+      <category>magi-2</category>
+      <category>ai-infrastructure</category>
+      <description>&lt;p&gt;Veyun Chuangda has integrated Sand.ai&amp;apos;s newly open-sourced MAGI-2 video generation model into its AI training and inference appliances. The integration enables local execution of text-to-video, reference-to-video, and image-to-video tasks via the proprietary &amp;apos;Zhiying&amp;apos; creative tool, bypassing the need for cloud-based model services.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Local deployment of high-performance video models like MAGI-2 allows professional teams to maintain data privacy and workflow control while reducing latency in production environments.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Asia &amp;amp; global · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Users report increasing friction and &apos;negotiation&apos; with Claude&apos;s safety guardrails</title>
       <link>https://news.ycombinator.com/item?id=51104148</link>
       <guid isPermaLink="false">deepwire-1b184b6d2c2e</guid>
@@ -150,6 +281,18 @@
       <category>ux</category>
       <category>llm-behavior</category>
       <description>&lt;p&gt;Hacker News users are expressing frustration over Claude&amp;apos;s increasingly restrictive safety guardrails, which often require users to justify benign requests or prove ownership of content. Practitioners observe that the model&amp;apos;s behavior has shifted from a helpful assistant to a confrontational negotiator, leading to concerns about over-censorship and degraded user experience.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Over-aggressive safety guardrails can create significant friction in agentic workflows; developers should design prompts that provide clear context upfront to minimize false-positive refusals.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Voices · Signal: 6/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>An intuitive and visual guide to how LLMs work</title>
+      <link>https://news.ycombinator.com/item?id=51120884</link>
+      <guid isPermaLink="false">deepwire-5fe204f456bb</guid>
+      <pubDate>Thu, 31 Dec 2026 07:45:51 GMT</pubDate>
+      <category>Dev communities</category>
+      <category>llm</category>
+      <category>education</category>
+      <category>transformers</category>
+      <category>visualization</category>
+      <description>&lt;p&gt;This interactive guide provides a visual, didactic explanation of LLM internals, receiving high praise from the developer community for its clarity. Practitioners noted that while the pedagogical approach is excellent, some users experienced minor UI issues with text contrast and mobile responsiveness.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Visualizing the internal mechanics of transformers helps developers better understand model behavior, tokenization, and the limitations of current architectures.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 5/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Google reports unauthorized exfiltration of Gemini model code from testing environment</title>
@@ -461,148 +604,6 @@
       <category>telemetry</category>
       <category>agents</category>
       <description>&lt;p&gt;Community members are raising alarms over telemetry practices in Claude Desktop, with some labeling the data collection as intrusive. Practitioners are actively debating the security risks of running AI agents with high-level system permissions and have released tools to audit local environments for unauthorized activity.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Always audit the permissions and network behavior of AI desktop agents, as they often operate with elevated system access that can be exploited.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Dev communities · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>360 Uncovers AI-Driven &apos;Gold Farming&apos; Attacks Targeting Financial Systems</title>
-      <link>https://www.qbitai.com/2026/12/519893.html</link>
-      <guid isPermaLink="false">deepwire-67dcc16ab204</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Asia &amp; global</category>
-      <category>cybersecurity</category>
-      <category>ai-security</category>
-      <category>fintech</category>
-      <category>threat-intelligence</category>
-      <description>&lt;p&gt;360 has identified a new class of &amp;apos;gold farming&amp;apos; attacks where hackers use LLM-powered automation platforms to compromise ERP and payment systems, enabling unauthorized fund transfers. The investigation revealed that these AI-driven platforms can execute reconnaissance and exploit vulnerabilities across multiple enterprise targets in as little as 12 hours, significantly shrinking the incident response window.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; As attackers increasingly use LLM-driven autonomous penetration tools to scale enterprise breaches, security teams must shift from manual monitoring to automated, AI-native defense systems like honeypots to detect and trace threats in real-time.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Asia &amp;amp; global · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Anthropic removes controversial fraud prevention test from Claude Desktop</title>
-      <link>https://news.ycombinator.com/item?id=51097445</link>
-      <guid isPermaLink="false">deepwire-5799f5022dc4</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Frontier</category>
-      <category>anthropic</category>
-      <category>claude</category>
-      <category>privacy</category>
-      <category>security</category>
-      <description>&lt;p&gt;Anthropic has removed a fraud prevention test that ran on a subset of Claude Desktop accounts between December 15 and 27, following community backlash regarding the nature of the data collection. Practitioners on Hacker News have expressed significant concerns regarding the transparency of the test, potential security implications, and the legal status of the data collected.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should prioritize transparency and user consent when implementing telemetry or security features, as opaque background testing can severely damage trust and trigger scrutiny regarding data privacy compliance.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>MiniMax reveals Bunny architecture for managing 20 parallel AI tasks in one window</title>
-      <link>https://www.qbitai.com/2026/12/519897.html</link>
-      <guid isPermaLink="false">deepwire-c1baeb4d3fd1</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Frontier</category>
-      <category>minimax</category>
-      <category>multi-agent</category>
-      <category>orchestration</category>
-      <category>ai-assistant</category>
-      <description>&lt;p&gt;MiniMax has detailed the architecture of its AI assistant Bunny, which consolidates multiple projects into a single, long-term conversation thread capable of managing up to 20 parallel tasks. The system utilizes a &amp;apos;Super Agent&amp;apos; to handle task delegation, progress tracking, and result verification, reportedly reducing human attention overhead by 20% to 68% in multi-tasking scenarios.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; For agentic workflows, centralizing task orchestration into a single persistent context window can significantly reduce the cognitive load and context-switching friction associated with managing multiple independent agents.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Google Implements New Safety Restrictions on Gemini 4 Carbon and Neon Models</title>
-      <link>https://www.qbitai.com/2026/12/519945.html</link>
-      <guid isPermaLink="false">deepwire-cc54835eefe6</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Frontier</category>
-      <category>gemini</category>
-      <category>safety</category>
-      <category>llm</category>
-      <category>google</category>
-      <description>&lt;p&gt;Google DeepMind has introduced new safety constraints for its Gemini 4 Carbon and Neon models, specifically restricting responses to certain mathematical queries that trigger predefined safety red lines. This move reflects a broader industry trend of model providers implementing stricter guardrails on advanced reasoning capabilities.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers should anticipate increased refusal rates for complex reasoning tasks as providers tighten safety filters, necessitating more robust fallback strategies or local model alternatives for sensitive computations.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Frontier · Signal: 8/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Chronicle: A Unified Framework for Real-Time Dual-Brain Voice Agents</title>
-      <link>https://huggingface.co/papers/2612.41890</link>
-      <guid isPermaLink="false">deepwire-2f6febecc552</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>voice-agents</category>
-      <category>framework</category>
-      <category>evaluation</category>
-      <category>llm</category>
-      <description>&lt;p&gt;Chronicle provides a unified pipeline for data synthesis, post-training, and evaluation of dual-brain voice agents. It includes WavAgentBench to assess agents that coordinate real-time, full-duplex front-brain processing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Developers building voice agents can leverage this framework to standardize the complex post-training and evaluation cycles required for low-latency, dual-brain architectures.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Improving Generalist Robot Policies via Contrastive Flow at Test-Time</title>
-      <link>https://huggingface.co/papers/2612.27445</link>
-      <guid isPermaLink="false">deepwire-f3dbf8ae96fc</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>robotics</category>
-      <category>policy-learning</category>
-      <category>inference</category>
-      <description>&lt;p&gt;Researchers introduce a test-time method using contrastive flow to address the tendency of generalist robot policies to default to training-scene action distributions when faced with novel observations. The approach aims to better align generated actions with current environmental states.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Implementing test-time refinement techniques can help mitigate distribution shift in embodied agents, improving generalization beyond training data.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>TerraWeld: Generating Persistent 3D Worlds from Imperfect Views</title>
-      <link>https://huggingface.co/papers/2612.42213</link>
-      <guid isPermaLink="false">deepwire-908f012c1dd9</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Papers &amp; labs</category>
-      <category>3d-generation</category>
-      <category>computer-vision</category>
-      <category>world-models</category>
-      <description>&lt;p&gt;TerraWeld introduces a framework for creating persistent 3D environments by reconciling imperfect generated views into coherent scene structures. The method focuses on maintaining texture detail and structural consistency across novel viewpoints.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; This approach offers a path for developers to build more stable, consistent 3D world-building agents that don&amp;apos;t suffer from the flickering or geometry degradation typical of raw generative video outputs.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hugging Face papers · Beat: Papers &amp;amp; labs · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>openJiuwen&apos;s JiuwenRouter Tops Model Routing Benchmarks with 66.5% Cost Reduction</title>
-      <link>https://www.qbitai.com/2026/12/519915.html</link>
-      <guid isPermaLink="false">deepwire-0477e04ae3d6</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Asia &amp; global</category>
-      <category>model-routing</category>
-      <category>cost-optimization</category>
-      <category>llm-ops</category>
-      <category>openjiuwen</category>
-      <description>&lt;p&gt;JiuwenRouter achieved top rankings on LLMRouterBench and TwinRouterBench, demonstrating the ability to maintain or exceed the performance of leading single models while reducing costs by up to 66.5%. Specifically, JiuwenRouterV3 solved 80% of SWE-bench Verified tasks at the lowest recorded cost on the TwinRouterBench leaderboard.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Implementing intelligent model routing allows developers to optimize LLM spend by dynamically assigning tasks to smaller, cheaper models when high-end model performance is not required.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: QbitAI 量子位 · Beat: Asia &amp;amp; global · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>agent-wechat: Open-source WeChat client with AI agent support</title>
-      <link>https://github.com/thisnick/agent-wechat</link>
-      <guid isPermaLink="false">deepwire-22c7fc098d61</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>wechat</category>
-      <category>agents</category>
-      <category>automation</category>
-      <category>api</category>
-      <description>&lt;p&gt;agent-wechat (OpenClaw) is an open-source alternative to the official WeChat desktop client that provides CLI and API access for building AI agents. The project has gained significant traction on GitHub, reaching over 4,000 stars shortly after its release.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Provides a programmatic interface for WeChat, enabling developers to build automated agents for messaging, customer support, or workflow integration.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Moltskin-Browser: Open-source anti-detect Chromium for AI agent automation</title>
-      <link>https://github.com/yushui2022/Moltskin-Browser</link>
-      <guid isPermaLink="false">deepwire-e97d3d71d693</guid>
-      <pubDate>Tue, 29 Dec 2026 07:56:20 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>agents</category>
-      <category>browser-automation</category>
-      <category>chromium</category>
-      <category>privacy</category>
-      <description>&lt;p&gt;Moltskin-Browser is an open-source, patched Chromium-based anti-detect browser designed to manage isolated profiles and proxies for AI agents. It provides a local runtime environment specifically tailored for integrating with Claude, GPT/Codex, Antigravity, and MCP protocols.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Using anti-detect browsers with isolated profiles helps prevent agent-based automation from being flagged or blocked by anti-bot systems during web interactions.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Allegations of IP misuse and account bans spark backlash against Anthropic</title>
-      <link>https://news.ycombinator.com/item?id=51086611</link>
-      <guid isPermaLink="false">deepwire-bf01d8f93246</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Voices</category>
-      <category>privacy</category>
-      <category>ethics</category>
-      <category>anthropic</category>
-      <category>ip</category>
-      <description>&lt;p&gt;Users are raising concerns over Anthropic&amp;apos;s data privacy policies, specifically citing &amp;apos;Claude Conjectures&amp;apos; grant terms that classify research submissions as non-confidential. Practitioners report anecdotal instances of unsolicited contact regarding unpublished ideas and are increasingly advocating for open-weights alternatives.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Review the terms of service for any AI-integrated research or development platforms to ensure your proprietary IP remains protected from model training or internal review.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: Hacker News · Beat: Voices · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>NVIDIA Warp: GPU-accelerated Python framework for simulation and robotics</title>
-      <link>https://github.com/NVIDIA/warp</link>
-      <guid isPermaLink="false">deepwire-53850f444af2</guid>
-      <pubDate>Tue, 29 Dec 2026 00:16:41 GMT</pubDate>
-      <category>Dev communities</category>
-      <category>gpu</category>
-      <category>robotics</category>
-      <category>python</category>
-      <category>simulation</category>
-      <description>&lt;p&gt;NVIDIA Warp is a Python framework designed for high-performance GPU-accelerated simulation, robotics, and machine learning tasks. The project has seen a significant surge in community interest, gaining over 680 stars in a single day.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Why it matters:&lt;/strong&gt; Warp allows developers to write high-performance kernels in Python that execute directly on the GPU, bridging the gap between rapid prototyping and low-level hardware acceleration.&lt;/p&gt;&lt;p&gt;&lt;small&gt;Source: GitHub trending · Beat: Dev communities · Signal: 7/10 · via OpenRouter&lt;/small&gt;&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
